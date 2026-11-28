@@ -1,0 +1,36 @@
+@host = http://localhost:3000
+@token = {{token}}  // Pegá acá tu JWT si la ruta requiere auth
+
+### Listar pacientes (GET)
+GET {{host}}/api/pacientes
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Obtener paciente por ID (GET)
+GET {{host}}/api/pacientes/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Crear paciente (POST)
+# Nota:
+# - El backend creará también el usuario asociado.
+# - Usuario.username = email ; Usuario.password = dni (lógica del servidor).
+POST {{host}}/api/pacientes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "fechaNacimiento": "1999-12-31",
+  "ocupacion": "Estudiante",
+  "antecedentesEnfermedades": "Asma leve en infancia",
+  "historialClinico": "Sin cirugías. Última consulta 2024-10",
+  "estadoPacienteId": 1,
+
+  "usuario": {
+    "dni": "5132",
+    "nombre": "1523",
+    "apellido": "1523",
+    "email": "1523@example.com",
+    "telefono": "+54 9 351 555-0000"
+  }
+}

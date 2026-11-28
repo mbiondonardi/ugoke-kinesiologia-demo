@@ -1,0 +1,131 @@
+/* Estilos para la tab de Turnos y Adherencia */
+.turnos-adherencia-tab {
+  padding: 1rem 0;
+}
+
+.turnos-adherencia-tab .list-group-item {
+  transition: all 0.2s;
+}
+
+.turnos-adherencia-tab .list-group-item:hover {
+  background-color: #f8f9fa;
+  transform: translateX(4px);
+}
+
+/* Turnos pasados */
+.turnos-adherencia-tab .turno-pasado-item {
+  opacity: 0.6;
+  background-color: #f8f9fa !important;
+}
+
+.turnos-adherencia-tab .turno-pasado-item:hover {
+  background-color: #e9ecef !important;
+}
+
+/* Estilos para el selector de horarios */
+.turnos-adherencia-tab .list-group-item.active {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* Modo Oscuro */
+body.dark-mode .turnos-adherencia-tab .card,
+[data-theme="dark"] .turnos-adherencia-tab .card {
+  background-color: #15222e;
+  border-color: #244152;
+  color: #e6f0f5;
+}
+
+body.dark-mode .turnos-adherencia-tab .card-header,
+[data-theme="dark"] .turnos-adherencia-tab .card-header {
+  background-color: #1a2936;
+  border-bottom-color: #244152;
+  color: #e6f0f5;
+}
+
+body.dark-mode .turnos-adherencia-tab .list-group-item,
+[data-theme="dark"] .turnos-adherencia-tab .list-group-item {
+  background-color: #0e1216;
+  border-color: #244152;
+  color: #e6f0f5;
+}
+
+body.dark-mode .turnos-adherencia-tab .list-group-item:hover,
+[data-theme="dark"] .turnos-adherencia-tab .list-group-item:hover {
+  background-color: #15222e;
+}
+
+/* Turnos pasados - Modo Oscuro */
+body.dark-mode .turnos-adherencia-tab .turno-pasado-item,
+[data-theme="dark"] .turnos-adherencia-tab .turno-pasado-item {
+  background-color: #0a0e12 !important;
+  opacity: 0.5;
+}
+
+body.dark-mode .turnos-adherencia-tab .turno-pasado-item:hover,
+[data-theme="dark"] .turnos-adherencia-tab .turno-pasado-item:hover {
+  background-color: #0e1216 !important;
+}
+
+body.dark-mode .turnos-adherencia-tab .list-group-item.active,
+[data-theme="dark"] .turnos-adherencia-tab .list-group-item.active {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+}
+
+body.dark-mode .turnos-adherencia-tab .alert-info,
+[data-theme="dark"] .turnos-adherencia-tab .alert-info {
+  background-color: #0a2e4d;
+  border-color: #0d6efd;
+  color: #9db9e8;
+}
+
+body.dark-mode .turnos-adherencia-tab .alert-warning,
+[data-theme="dark"] .turnos-adherencia-tab .alert-warning {
+  background-color: #4d3a0a;
+  border-color: #ffc107;
+  color: #ffd966;
+}
+
+body.dark-mode .turnos-adherencia-tab .badge.bg-primary,
+[data-theme="dark"] .turnos-adherencia-tab .badge.bg-primary {
+  background-color: #0d6efd !important;
+  color: #ffffff;
+}
+
+body.dark-mode .turnos-adherencia-tab .badge.bg-success,
+[data-theme="dark"] .turnos-adherencia-tab .badge.bg-success {
+  background-color: #198754 !important;
+  color: #ffffff;
+}
+
+body.dark-mode .turnos-adherencia-tab .text-muted,
+[data-theme="dark"] .turnos-adherencia-tab .text-muted {
+  color: #8996a3 !important;
+}
+
+/* Botón de confirmación rápida */
+.turnos-adherencia-tab .btn-confirmar-rapido {
+  font-size: 0.875rem;
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.turnos-adherencia-tab .btn-confirmar-rapido:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .turnos-adherencia-tab .btn-confirmar-rapido,
+[data-theme="dark"] .turnos-adherencia-tab .btn-confirmar-rapido {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+body.dark-mode .turnos-adherencia-tab .btn-confirmar-rapido:hover,
+[data-theme="dark"] .turnos-adherencia-tab .btn-confirmar-rapido:hover {
+  background-color: #157347;
+  border-color: #157347;
+}

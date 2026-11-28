@@ -1,0 +1,327 @@
+/* Overlay que cubre toda la pantalla */
+.modal-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10050;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Card del modal */
+.modal-dialog-card {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 32px 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease-out;
+  border: 3px solid #00B3D8;
+  position: relative;
+  z-index: 10051;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Logo header */
+.modal-dialog-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+  padding: 20px;
+  border-radius: 16px 16px 0 0;
+  margin: -40px -32px 24px -32px;
+}
+
+.modal-dialog-logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Hace el logo blanco */
+}
+
+/* Contenido principal */
+.modal-dialog-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* Icono */
+.modal-dialog-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #d1f2f9;
+  color: #00B3D8;
+}
+
+.modal-dialog-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* Variaciones de icono según el tipo */
+.modal-dialog-card[style*="borderColor: #00B3D8"] .modal-dialog-icon {
+  background-color: #d1f2f9;
+  color: #00B3D8;
+}
+
+.modal-dialog-card[style*="borderColor: #FA8072"] .modal-dialog-icon {
+  background-color: #FFE4E1;
+  color: #FA8072;
+}
+
+/* Título */
+.modal-dialog-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Mensaje */
+.modal-dialog-message {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Spinner para estado de carga */
+.modal-dialog-spinner {
+  margin: 0 auto 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #00B3D8;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Contenedor de botones */
+.modal-dialog-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Botones */
+.modal-dialog-btn {
+  flex: 1;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  text-transform: none;
+}
+
+.modal-dialog-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-dialog-btn:active {
+  transform: translateY(0);
+}
+
+/* Botón de confirmar/aceptar */
+.modal-dialog-btn-confirm {
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 179, 216, 0.3);
+}
+
+.modal-dialog-btn-confirm:hover {
+  background: linear-gradient(135deg, #00A6CA 0%, #0099BB 100%);
+  box-shadow: 0 6px 20px rgba(0, 179, 216, 0.4);
+}
+
+/* Botón de cancelar */
+.modal-dialog-btn-cancel {
+  background: #6c757d;
+  color: white;
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.2);
+}
+
+.modal-dialog-btn-cancel:hover {
+  background: #5a6268;
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+}
+
+/* Animación del icono de éxito */
+@keyframes successPulse {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .modal-dialog-card {
+    padding: 32px 24px 24px;
+    max-width: 95%;
+    border-width: 2px;
+  }
+
+  .modal-dialog-logo {
+    padding: 16px;
+    margin: -32px -24px 20px -24px;
+  }
+
+  .modal-dialog-logo img {
+    height: 50px;
+  }
+
+  .modal-dialog-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .modal-dialog-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .modal-dialog-title {
+    font-size: 20px;
+  }
+
+  .modal-dialog-message {
+    font-size: 15px;
+  }
+
+  .modal-dialog-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+    min-width: 100px;
+  }
+
+  .modal-dialog-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .modal-dialog-btn {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .modal-dialog-card {
+  background: linear-gradient(145deg, #141B24 0%, #1C2633 100%) !important;
+}
+
+body.dark-mode .modal-dialog-card[style*="borderColor: #00B3D8"] {
+  border-color: #0ea5e9 !important;
+}
+
+body.dark-mode .modal-dialog-card[style*="borderColor: #FA8072"] {
+  border-color: #ef4444 !important;
+}
+
+body.dark-mode .modal-dialog-logo {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+}
+
+body.dark-mode .modal-dialog-card[style*="borderColor: #FA8072"] .modal-dialog-logo {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+}
+
+body.dark-mode .modal-dialog-icon {
+  background-color: rgba(14, 165, 233, 0.2) !important;
+  color: #0ea5e9 !important;
+}
+
+body.dark-mode .modal-dialog-card[style*="borderColor: #FA8072"] .modal-dialog-icon {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #ef4444 !important;
+}
+
+body.dark-mode .modal-dialog-title {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .modal-dialog-message {
+  color: #9ca3af !important;
+}
+
+body.dark-mode .modal-dialog-btn-confirm {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3) !important;
+}
+
+body.dark-mode .modal-dialog-btn-confirm:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4) !important;
+}
+
+body.dark-mode .modal-dialog-btn-cancel {
+  background: #374151 !important;
+  box-shadow: 0 4px 15px rgba(55, 65, 81, 0.2) !important;
+}
+
+body.dark-mode .modal-dialog-btn-cancel:hover {
+  background: #4b5563 !important;
+  box-shadow: 0 6px 20px rgba(55, 65, 81, 0.3) !important;
+}

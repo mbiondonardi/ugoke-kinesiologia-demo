@@ -1,0 +1,211 @@
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+}
+
+.avatar-circle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.accordion-item {
+  overflow: hidden;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #e7f5ff;
+  color: #00A6CA;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 166, 202, 0.25);
+}
+
+.accordion-body {
+  background-color: #f8f9fa;
+}
+
+.card.border-primary {
+  border-left-width: 4px !important;
+}
+
+.card.border-success {
+  border-left-width: 4px !important;
+}
+
+.card.border-info {
+  border-left-width: 4px !important;
+}
+
+.list-group-item {
+  transition: background-color 0.2s ease;
+  padding: 1rem;
+}
+
+.list-group-item:hover {
+  background-color: #f8f9fa;
+}
+
+.badge.bg-primary-subtle {
+  background-color: rgba(0, 166, 202, 0.1) !important;
+}
+
+.badge.bg-info-subtle {
+  background-color: rgba(13, 202, 240, 0.1) !important;
+}
+
+.badge.bg-warning-subtle {
+  background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+/* Mejorar espaciado entre cards de ejercicios */
+.card-body {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover .card-body {
+  transform: translateY(-2px);
+}
+
+.card.shadow-sm:hover {
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+}
+
+/* =================== MODO OSCURO - PLAN DETAIL MODAL =================== */
+
+body.dark-mode .accordion-button:not(.collapsed) {
+  background-color: rgba(77, 177, 230, 0.15);
+  color: #4DB1E6;
+}
+
+body.dark-mode .accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(77, 177, 230, 0.25);
+}
+
+body.dark-mode .accordion-body {
+  background-color: #1C2633;
+}
+
+body.dark-mode .list-group-item:hover {
+  background-color: #1A2533;
+}
+
+/* =================== RESPONSIVE =================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .avatar-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
+  }
+  
+  .accordion-button {
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+  }
+  
+  .accordion-body {
+    padding: 1rem;
+  }
+  
+  .list-group-item {
+    padding: 0.85rem;
+  }
+  
+  .card-body {
+    padding: 0.9rem;
+  }
+  
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 576px) {
+  .avatar-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+  
+  .accordion-button {
+    font-size: 0.9rem;
+    padding: 0.75rem 0.9rem;
+  }
+  
+  .accordion-body {
+    padding: 0.9rem;
+  }
+  
+  .list-group-item {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .card-body {
+    padding: 0.85rem;
+  }
+  
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .avatar-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
+  }
+  
+  .accordion-button {
+    font-size: 0.85rem;
+    padding: 0.7rem 0.85rem;
+  }
+  
+  .accordion-body {
+    padding: 0.85rem;
+  }
+  
+  .list-group-item {
+    padding: 0.7rem;
+    font-size: 0.85rem;
+  }
+  
+  .card-body {
+    padding: 0.8rem;
+  }
+}
+
+body.dark-mode .badge.bg-primary-subtle {
+  background-color: rgba(77, 177, 230, 0.2) !important;
+  color: #4DB1E6 !important;
+}
+
+body.dark-mode .badge.bg-info-subtle {
+  background-color: rgba(20, 198, 232, 0.2) !important;
+  color: #14C6E8 !important;
+}
+
+body.dark-mode .badge.bg-warning-subtle {
+  background-color: rgba(255, 193, 7, 0.2) !important;
+  color: #FFC107 !important;
+}
+
+body.dark-mode .card.shadow-sm:hover {
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.5) !important;
+}
+

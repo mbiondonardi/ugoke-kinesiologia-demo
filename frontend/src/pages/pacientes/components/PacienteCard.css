@@ -1,0 +1,1078 @@
+/* =================== PacienteCard - Vista Detallada =================== */
+
+.paciente-detail-container {
+  position: relative;
+  animation: fadeInUp 0.4s ease-out;
+  /* Permitir que el dropdown se salga del contenedor */
+  overflow: visible;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =================== Hero Section =================== */
+
+.paciente-hero {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  overflow: visible;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+.paciente-hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 50%, #0891B2 100%);
+  opacity: 0.95;
+  border-radius: 20px 20px 0 0;
+}
+
+/* Efecto de patron/textura sutil */
+.paciente-hero-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  background-size: 100% 100%;
+}
+
+.paciente-hero-content {
+  position: relative;
+  padding: 32px 32px 24px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* Avatar del paciente */
+.paciente-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E9F9FD, #ffffff);
+  border: 5px solid #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 20px;
+}
+
+.paciente-avatar i {
+  font-size: 56px;
+  color: #00B3D8;
+}
+
+/* Información principal */
+.paciente-main-info {
+  flex: 1;
+  margin-top: 20px;
+}
+
+.paciente-nombre-completo {
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Grid de información */
+.paciente-info-grid {
+  display: grid;
+  /* Fuerza exactamente 3 columnas iguales en PC */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 16px;
+  margin-top: 24px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: linear-gradient(135deg, #F8F9FA 0%, #ffffff 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 179, 216, 0.1);
+  transition: all 0.3s ease;
+}
+
+.info-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 179, 216, 0.15);
+  border-color: rgba(0, 179, 216, 0.3);
+}
+
+.info-item i {
+  font-size: 20px;
+  color: #00B3D8;
+  margin-bottom: 4px;
+}
+
+.info-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0E3A45;
+}
+
+/* Estados especiales para el valor de estado */
+.estado-valor {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-block;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.estado-valor.estado-activo {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+}
+
+.estado-valor.estado-inactivo {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+.estado-valor.estado-suspendido {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+/* Estado clickeable como botón */
+.estado-clickable {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.estado-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.05);
+}
+
+.estado-clickable:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.estado-clickable i {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.estado-clickable:hover i {
+  transform: translateY(2px);
+}
+
+/* Item de estado con selector interactivo */
+.info-item-estado {
+  position: relative;
+  overflow: visible !important;
+  z-index: 1;
+}
+
+.estado-selector-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  width: 100%;
+  isolation: isolate; /* Crear un nuevo contexto de apilamiento */
+}
+
+.estado-selector-wrapper .dropdown {
+  flex-shrink: 0;
+}
+
+.estado-selector-wrapper .estado-clickable {
+  flex: 1;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Evitar que el info-item haga hover cuando el dropdown está abierto */
+.info-item-estado:has(.estado-dropdown-menu.show) {
+  transform: none !important;
+  box-shadow: 0 6px 20px rgba(0, 179, 216, 0.15) !important;
+  border-color: rgba(0, 179, 216, 0.3) !important;
+  z-index: 1000 !important;
+}
+
+/* =================== Botones de Acción Hero =================== */
+
+.paciente-hero-actions {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 0 32px 32px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-hero-action i {
+  font-size: 18px;
+}
+
+.btn-hero-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-hero-action:active {
+  transform: translateY(0);
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #00B3D8, #00A6CA);
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background: linear-gradient(135deg, #00A6CA, #0891B2);
+}
+
+.btn-back {
+  background: #fff;
+  color: #0E3A45;
+  border: 2px solid #E9F9FD;
+}
+
+.btn-back:hover {
+  background: #E9F9FD;
+  border-color: #00B3D8;
+  color: #00B3D8;
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+/* =================== Container de Tabs =================== */
+
+.paciente-tabs-container {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.5s ease-out 0.1s both;
+  overflow: visible;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mejorar las tabs dentro del contenedor */
+.paciente-tabs-container .nav-tabs {
+  border-bottom: 2px solid #E9F9FD;
+  margin-bottom: 24px;
+  padding-bottom: 0;
+}
+
+.paciente-tabs-container .nav-link {
+  border: none;
+  color: #64748b;
+  font-weight: 600;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.paciente-tabs-container .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00B3D8, #00A6CA);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.paciente-tabs-container .nav-link:hover {
+  color: #00B3D8;
+  background: rgba(0, 179, 216, 0.05);
+}
+
+.paciente-tabs-container .nav-link.active {
+  color: #00B3D8;
+  background: transparent;
+}
+
+.paciente-tabs-container .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.paciente-tabs-container .nav-link i {
+  font-size: 16px;
+}
+
+/* =================== Estados especiales del contenedor =================== */
+
+.paciente-detail-container.is-suspendido .paciente-hero-background {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+}
+
+.paciente-detail-container.is-inactivo .paciente-hero-background {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+}
+
+.paciente-detail-container.is-suspendido .paciente-avatar,
+.paciente-detail-container.is-inactivo .paciente-avatar {
+  border-color: #fff;
+  opacity: 0.9;
+}
+
+/* =================== Responsive =================== */
+
+@media (max-width: 1200px) {
+  .paciente-info-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 992px) {
+  .paciente-hero-background {
+    height: 160px;
+  }
+  
+  .paciente-hero-content {
+    padding: 28px 24px 20px;
+    gap: 20px;
+  }
+  
+  .paciente-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .paciente-avatar i {
+    font-size: 48px;
+  }
+  
+  .paciente-nombre-completo {
+    font-size: 28px;
+  }
+  
+  .paciente-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  
+  .info-item {
+    padding: 10px;
+  }
+  
+  .info-item i {
+    font-size: 18px;
+  }
+  
+  .info-label {
+    font-size: 10px;
+  }
+  
+  .info-value {
+    font-size: 14px;
+  }
+  
+  .paciente-hero-actions {
+    padding: 0 24px 28px;
+    gap: 10px;
+  }
+  
+  .btn-hero-action {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  
+  .paciente-tabs-container {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .paciente-hero {
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .paciente-hero-background {
+    height: 140px;
+    border-radius: 16px 16px 0 0;
+  }
+  
+  .paciente-hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 16px 16px;
+    gap: 16px;
+  }
+
+  .paciente-avatar {
+    width: 90px;
+    height: 90px;
+    margin-top: 5px;
+    border: 4px solid #fff;
+  }
+
+  .paciente-avatar i {
+    font-size: 42px;
+  }
+
+  .paciente-nombre-completo {
+    font-size: 24px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .paciente-info-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  
+  .info-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    min-height: 70px;
+  }
+  
+  .info-item:hover {
+    transform: none;
+  }
+  
+  .info-label {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  .info-value {
+    font-size: 13px;
+    font-weight: 600;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .estado-valor {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  
+  .estado-clickable {
+    padding: 5px 14px;
+  }
+
+  .paciente-hero-actions {
+    padding: 0 16px 20px;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-hero-action {
+    flex: 1;
+    min-width: 100px;
+    max-width: 150px;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  
+  .btn-hero-action i {
+    font-size: 16px;
+  }
+
+  .paciente-tabs-container {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .paciente-tabs-container .nav-tabs {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E9F9FD;
+  }
+  
+  .paciente-tabs-container .nav-link {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  
+  .estado-dropdown-menu {
+    min-width: 140px !important;
+  }
+  
+  .estado-option {
+    font-size: 12px;
+    padding: 7px 14px !important;
+    margin: 5px 6px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .paciente-hero {
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .paciente-hero-background {
+    height: 120px;
+    border-radius: 12px 12px 0 0;
+  }
+  
+  .paciente-hero-content {
+    padding: 16px 12px 12px;
+    gap: 12px;
+  }
+  
+  .paciente-avatar {
+    width: 80px;
+    height: 80px;
+    border: 3px solid #fff;
+  }
+  
+  .paciente-avatar i {
+    font-size: 36px;
+  }
+  
+  .paciente-nombre-completo {
+    font-size: 20px;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+    max-width: 100%;
+  }
+  
+  .paciente-info-grid {
+    padding: 12px;
+    gap: 8px;
+    margin-top: 12px;
+    border-radius: 12px;
+  }
+  
+  .info-item {
+    padding: 9px 10px;
+    border-radius: 8px;
+    min-height: 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .info-item i {
+    font-size: 16px;
+  }
+  
+  .info-label {
+    font-size: 9px;
+    margin-bottom: 3px;
+  }
+  
+  .info-value {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  .estado-valor {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  
+  .estado-clickable {
+    padding: 4px 12px;
+    font-size: 11px;
+  }
+  
+  .estado-clickable i {
+    font-size: 10px;
+  }
+  
+  .paciente-hero-actions {
+    padding: 0 12px 16px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .btn-hero-action {
+    width: 100%;
+    max-width: none;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  
+  .paciente-tabs-container {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  
+  .paciente-tabs-container .nav-tabs {
+    margin-bottom: 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .paciente-tabs-container .nav-tabs::-webkit-scrollbar {
+    height: 2px;
+  }
+  
+  .paciente-tabs-container .nav-tabs::-webkit-scrollbar-thumb {
+    background: #00B3D8;
+    border-radius: 2px;
+  }
+  
+  .paciente-tabs-container .nav-link {
+    padding: 8px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  
+  .paciente-tabs-container .nav-link i {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .paciente-hero {
+    border-radius: 10px;
+  }
+  
+  .paciente-hero-background {
+    height: 100px;
+    border-radius: 10px 10px 0 0;
+  }
+  
+  .paciente-hero-content {
+    padding: 12px 10px 10px;
+  }
+  
+  .paciente-avatar {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .paciente-avatar i {
+    font-size: 32px;
+  }
+  
+  .paciente-nombre-completo {
+    font-size: 18px;
+  }
+  
+  .paciente-info-grid {
+    padding: 10px;
+    gap: 8px;
+  }
+  
+  .info-item {
+    padding: 8px;
+  }
+  
+  .info-label {
+    font-size: 8.5px;
+  }
+  
+  .info-value {
+    font-size: 11px;
+  }
+  
+  .btn-hero-action {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  
+  .btn-hero-action i {
+    font-size: 14px;
+  }
+  
+  .paciente-tabs-container {
+    padding: 10px;
+  }
+  
+  .paciente-tabs-container .nav-link {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .paciente-nombre-completo {
+    font-size: 16px;
+  }
+  
+  .info-label {
+    font-size: 8px;
+  }
+  
+  .info-value {
+    font-size: 10.5px;
+  }
+  
+  .btn-hero-action {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilos para el dropdown del estado */
+.estado-dropdown-menu {
+  animation: dropdownFadeIn 0.2s ease-out;
+  background: #ffffff !important;
+  padding: 8px 0 !important;
+  pointer-events: auto !important;
+  z-index: 10000 !important;
+}
+
+.estado-dropdown-menu li {
+  list-style: none;
+  pointer-events: auto !important;
+}
+
+.estado-dropdown-menu .dropdown-item {
+  padding: 10px 16px;
+  transition: all 0.2s ease;
+  cursor: pointer !important;
+  border-radius: 8px;
+  margin: 4px 8px;
+  font-weight: 600;
+  pointer-events: auto !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.estado-dropdown-menu .dropdown-item:hover {
+  background: rgba(0, 179, 216, 0.1);
+  color: #00B3D8;
+}
+
+.estado-dropdown-menu .dropdown-item:active {
+  background: rgba(0, 179, 216, 0.2);
+}
+
+/* Estilos para las opciones del estado con el mismo estilo que el estado actual */
+.estado-option {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  margin: 6px 8px !important;
+  color: #fff !important;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  display: block;
+  width: calc(100% - 16px);
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  outline: none;
+}
+
+.estado-option:focus {
+  outline: 2px solid rgba(0, 179, 216, 0.5);
+  outline-offset: 2px;
+}
+
+.estado-option:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+.estado-option-activo {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+}
+
+.estado-option-activo:hover {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3) !important;
+}
+
+.estado-option-inactivo {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+.estado-option-inactivo:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+.estado-option-suspendido {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+}
+
+.estado-option-suspendido:hover {
+  background: linear-gradient(135deg, #d97706, #b45309) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important;
+}
+
+@media (max-width: 480px) {
+  .paciente-info-grid {
+    gap: 12px;
+  }
+
+  .info-item {
+    padding: 10px;
+  }
+
+  .paciente-hero-actions {
+    flex-direction: column;
+  }
+
+  .btn-hero-action {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .paciente-hero {
+  background: linear-gradient(135deg, #141B24 0%, #1C2633 100%) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .hero-gradient {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+}
+
+body.dark-mode .paciente-info-grid {
+  background: linear-gradient(145deg, rgba(20, 27, 36, 0.98) 0%, rgba(28, 38, 51, 0.98) 100%) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .info-item {
+  background: linear-gradient(135deg, #1C2633 0%, #141B24 100%) !important;
+  border: 1px solid rgba(77, 177, 230, 0.2) !important;
+}
+
+body.dark-mode .info-item:hover {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: rgba(77, 177, 230, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(77, 177, 230, 0.1) !important;
+}
+
+body.dark-mode .info-label {
+  color: #9ca3af !important;
+}
+
+body.dark-mode .info-value {
+  color: #e5e7eb !important;
+}
+
+/* Preservar colores de estados - NO CAMBIAR */
+body.dark-mode .estado-valor.estado-activo {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  color: #fff !important;
+}
+
+body.dark-mode .estado-valor.estado-suspendido {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #fff !important;
+}
+
+body.dark-mode .estado-valor.estado-inactivo {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: #fff !important;
+}
+
+/* Dropdown de estado */
+body.dark-mode .estado-dropdown {
+  background: linear-gradient(145deg, #1C2633 0%, #141B24 100%) !important;
+  border: 1px solid rgba(77, 177, 230, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .estado-option {
+  color: #e5e7eb !important;
+  border-bottom: 1px solid rgba(77, 177, 230, 0.1) !important;
+}
+
+/* Preservar hover de opciones de estado con sus colores originales */
+body.dark-mode .estado-option-activo:hover {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+}
+
+body.dark-mode .estado-option-inactivo:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+}
+
+body.dark-mode .estado-option-suspendido:hover {
+  background: linear-gradient(135deg, #d97706, #b45309) !important;
+}
+
+/* Avatar del paciente */
+body.dark-mode .paciente-avatar {
+  background: linear-gradient(135deg, #1C2633, #141B24) !important;
+  border: 5px solid #0B0F14 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .paciente-avatar i {
+  color: #4DB1E6 !important;
+}
+
+/* Botón volver */
+body.dark-mode .btn-back {
+  background: linear-gradient(135deg, #1C2633 0%, #141B24 100%) !important;
+  color: #4DB1E6 !important;
+  border: 2px solid rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .btn-back:hover {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: #4DB1E6 !important;
+  color: #14C6E8 !important;
+  box-shadow: 0 8px 20px rgba(77, 177, 230, 0.2) !important;
+}
+
+/* Botón editar */
+body.dark-mode .btn-edit {
+  background: linear-gradient(135deg, #4DB1E6, #14C6E8) !important;
+}
+
+body.dark-mode .btn-edit:hover {
+  background: linear-gradient(135deg, #3DA5D9, #00B3D8) !important;
+}
+
+/* Contenedor de tabs */
+body.dark-mode .paciente-tabs-container {
+  background: linear-gradient(145deg, #141B24 0%, #1C2633 100%) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .paciente-tabs-container .nav-tabs {
+  border-bottom: 2px solid rgba(77, 177, 230, 0.2) !important;
+}
+
+body.dark-mode .paciente-tabs-container .nav-link {
+  color: #9ca3af !important;
+}
+
+body.dark-mode .paciente-tabs-container .nav-link::after {
+  background: linear-gradient(90deg, #4DB1E6, #14C6E8) !important;
+}
+
+body.dark-mode .paciente-tabs-container .nav-link:hover {
+  color: #4DB1E6 !important;
+  background: rgba(77, 177, 230, 0.1) !important;
+}
+
+body.dark-mode .paciente-tabs-container .nav-link.active {
+  color: #4DB1E6 !important;
+}
+
+/* Dropdown estado custom */
+.estado-dropdown-custom {
+  background: #ffffff !important;
+}
+
+body.dark-mode .estado-dropdown-custom {
+  background: linear-gradient(145deg, #1C2633 0%, #141B24 100%) !important;
+}

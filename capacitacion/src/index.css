@@ -1,0 +1,338 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Escala solo del texto: la cambian los botones A- / A+ (ver useFontSize) */
+  --font-scale: 1;
+  --pastel: theme('colors.pastel.celeste');
+}
+
+/* Cada sección tiene su tinte: así se sabe dónde estás sin leer */
+[data-modulo='inicio'],
+[data-modulo='encuesta'] {
+  --pastel: theme('colors.pastel.celeste');
+}
+[data-modulo='acceso-y-perfil'],
+[data-modulo='reportes'] {
+  --pastel: theme('colors.pastel.hielo');
+}
+[data-modulo='mis-ejercicios'] {
+  --pastel: theme('colors.pastel.agua');
+}
+[data-modulo='contacto'] {
+  --pastel: theme('colors.pastel.bruma');
+}
+[data-modulo='evaluacion'] {
+  --pastel: theme('colors.pastel.lavanda');
+}
+
+.dark,
+.dark [data-modulo='inicio'],
+.dark [data-modulo='encuesta'] {
+  --pastel: theme('colors.pastel-oscuro.celeste');
+}
+.dark [data-modulo='acceso-y-perfil'],
+.dark [data-modulo='reportes'] {
+  --pastel: theme('colors.pastel-oscuro.hielo');
+}
+.dark [data-modulo='mis-ejercicios'] {
+  --pastel: theme('colors.pastel-oscuro.agua');
+}
+.dark [data-modulo='contacto'] {
+  --pastel: theme('colors.pastel-oscuro.bruma');
+}
+.dark [data-modulo='evaluacion'] {
+  --pastel: theme('colors.pastel-oscuro.lavanda');
+}
+
+/* ==========================================================================
+   Alto contraste (opción de lectura). Redefine las variables de grises y celestes
+   que usa Tailwind (ver tailwind.config.js): textos y bordes mucho más marcados.
+   ========================================================================== */
+.alto-contraste:not(.dark) {
+  --neutro-200: 150 163 176;
+  --neutro-300: 104 118 132;
+  --neutro-400: 58 69 80;
+  --neutro-500: 17 24 32;
+  --neutro-600: 0 0 0;
+  --neutro-700: 0 0 0;
+  --neutro-800: 0 0 0;
+  --neutro-900: 0 0 0;
+  --celeste-500: 0 98 150;
+  --celeste-600: 0 84 130;
+  --celeste-700: 0 70 110;
+  --celeste-800: 0 56 90;
+}
+
+.dark.alto-contraste {
+  --neutro-50: 255 255 255;
+  --neutro-100: 255 255 255;
+  --neutro-200: 255 255 255;
+  --neutro-300: 255 255 255;
+  --neutro-400: 236 240 244;
+  --neutro-500: 214 221 228;
+  --neutro-700: 134 146 158;
+  --neutro-800: 78 90 103;
+  --neutro-950: 0 0 0;
+  --celeste-100: 236 249 255;
+  --celeste-200: 200 238 253;
+  --celeste-300: 165 225 250;
+}
+
+.alto-contraste body {
+  font-weight: 500;
+}
+
+/* Los enlaces se reconocen sin depender del color */
+.alto-contraste main a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.alto-contraste :focus-visible {
+  outline-width: 4px;
+}
+
+/* ==========================================================================
+   Modo dislexia (opción de lectura): fuente OpenDyslexic, más aire entre letras,
+   palabras y renglones, sin cursivas ni texto justificado.
+   ========================================================================== */
+.dislexia {
+  /* OpenDyslexic es más ancha que Atkinson: se compensa para no desbordar */
+  --ajuste-fuente: 0.92;
+}
+
+.dislexia body,
+.dislexia .font-sans,
+.dislexia .font-display {
+  font-family: 'OpenDyslexic', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+}
+
+/* OpenDyslexic trae un espacio entre palabras de 0,85 em (más del triple de lo habitual):
+   se acorta a unos 0,6 em, que sigue siendo generoso, para que las frases no se desarmen */
+.dislexia body {
+  word-spacing: -0.25em;
+}
+
+.dislexia p,
+.dislexia li,
+.dislexia dd,
+.dislexia dt,
+.dislexia label,
+.dislexia td,
+.dislexia th {
+  line-height: 1.8;
+  text-align: left;
+}
+
+.dislexia h1,
+.dislexia h2,
+.dislexia h3 {
+  line-height: 1.3;
+}
+
+.dislexia em,
+.dislexia i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Fondo crema suave en modo claro: menos brillo que el blanco puro */
+.dislexia:not(.dark) .fondo-app {
+  background-color: #FBF8F1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: calc(1.125rem * var(--font-scale) * var(--ajuste-fuente, 1));
+    line-height: 1.6;
+    /* Direcciones y correos largos se cortan antes que salirse de la pantalla del celular */
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: theme('colors.ugoke.200');
+    color: theme('colors.ugoke.900');
+  }
+
+  /* Los íconos no se aprietan cuando el texto de al lado crece */
+  svg {
+    flex-shrink: 0;
+  }
+
+  /* Los títulos no dejan una palabra sola en la última línea */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Indicador de foco bien visible para quienes navegan con teclado */
+  :focus-visible {
+    outline: 3px solid theme('colors.ugoke.600');
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: theme('colors.ugoke.200');
+  }
+
+  /* Sobre el pie oscuro, el foco va claro */
+  .zona-oscura :focus-visible {
+    outline-color: theme('colors.ugoke.100');
+  }
+}
+
+@layer components {
+  .fondo-pastel {
+    background-color: var(--pastel);
+  }
+
+  /* Bloque de color para lo más importante de cada pantalla */
+  .bloque {
+    background-color: var(--pastel);
+    @apply rounded-[2rem] p-5 sm:p-7 md:p-9;
+  }
+
+  /* Caja con línea fina para contener un paso largo, como la evaluación */
+  .panel {
+    @apply bg-white dark:bg-slate-900 rounded-[2rem] p-5 sm:p-7 md:p-9 border border-slate-200 dark:border-slate-800;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-ugoke-100 text-ugoke-800 dark:bg-slate-800 dark:text-ugoke-200;
+  }
+
+  .titulo-seccion {
+    @apply font-display font-semibold text-2xl text-ugoke-600 dark:text-ugoke-200;
+  }
+
+  .texto-suave {
+    @apply text-sm text-slate-800 dark:text-slate-200;
+  }
+
+  /* Botones grandes y fáciles de tocar (mínimo 48 px de alto) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[3rem] px-6 py-2.5 rounded-full font-bold text-sm text-center transition duration-150 cursor-pointer active:scale-[0.98];
+  }
+
+  .btn-primario {
+    @apply bg-ugoke-600 hover:bg-ugoke-700 text-white dark:bg-ugoke-200 dark:hover:bg-ugoke-100 dark:text-ugoke-950;
+  }
+
+  .btn-suave {
+    @apply bg-ugoke-50 hover:bg-ugoke-100 text-ugoke-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100;
+  }
+
+  /* Sobre un bloque de color */
+  .btn-blanco {
+    @apply bg-white hover:bg-ugoke-50 text-ugoke-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100;
+  }
+
+  .btn-exito {
+    @apply bg-emerald-700 hover:bg-emerald-800 text-white;
+  }
+
+  .btn-whatsapp {
+    @apply bg-whatsapp hover:bg-whatsapp-oscuro text-white;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Devolución al elegir una respuesta */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-aparecer {
+  animation: aparecer 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Marca lo próximo por hacer: un aro que se expande y se apaga, tres veces */
+@keyframes aro {
+  0% {
+    box-shadow: 0 0 0 0 theme('colors.ugoke.500 / 45%');
+  }
+  70%, 100% {
+    box-shadow: 0 0 0 14px theme('colors.ugoke.500 / 0%');
+  }
+}
+
+.aro-siguiente {
+  animation: aro 2s ease-out 3;
+}
+
+/* Papelitos de festejo (ver Celebration.jsx) */
+@keyframes papelito {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--giro));
+  }
+}
+
+.papelito {
+  animation: papelito 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Respeta la preferencia del sistema de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  /* En papel el texto sale siempre al tamaño base, sin importar el tamaño de letra elegido */
+  :root {
+    --font-scale: 1 !important;
+  }
+
+  /* Sin transiciones: el cambio a modo claro tiene que ser inmediato en el papel */
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Las capturas ampliables son botones, pero deben salir impresas */
+  header, nav, footer, button:not(.zoomable-image), .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #232B34 !important;
+  }
+}

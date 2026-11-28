@@ -1,0 +1,105 @@
+/* 
+ * WhatsApp Floating Button - Original Design for Ugoke
+ * Copyright (c) 2025 Ugoke - Sistema de Gestión de Rehabilitación
+ */
+
+.whatsapp-float-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float-button:hover {
+  width: 180px;
+  border-radius: 30px;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+  transform: translateY(-2px);
+}
+
+.whatsapp-float-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-icon {
+  width: 28px;
+  height: 28px;
+  color: white;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float-button:hover .whatsapp-icon {
+  margin-right: 10px;
+}
+
+.whatsapp-text {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float-button:hover .whatsapp-text {
+  opacity: 1;
+  max-width: 120px;
+  margin-right: 15px;
+}
+
+/* Animación de pulso sutil */
+@keyframes subtle-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.6);
+  }
+}
+
+.whatsapp-float-button {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+.whatsapp-float-button:hover {
+  animation: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .whatsapp-float-button {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .whatsapp-float-button:hover {
+    width: 160px;
+  }
+
+  .whatsapp-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .whatsapp-text {
+    font-size: 14px;
+  }
+}

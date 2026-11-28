@@ -1,0 +1,699 @@
+/* =================== Paleta Ugoke =================== */
+:root{
+  --u-turquesa:#00B3D8;   /* principal */
+  --u-turquesa-2:#00A6CA; /* más oscuro */
+  --u-celeste:#E9F9FD;    /* fondo claro */
+  --u-humo:#F8F9FA;       /* blanco humo */
+  --u-blanco:#FFFFFF;
+  --u-text:#0E3A45;
+  --u-danger:#D93025;
+}
+
+
+
+.exercise-header h2{
+  color: var(--u-text);
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* =================== Botones =================== */
+.btn-ugoke{
+  background: linear-gradient(90deg, var(--u-turquesa), var(--u-turquesa-2));
+  color:#fff;
+  border:none;
+  border-radius: 12px;
+  padding:.6rem 1rem;
+  font-weight:700;
+  box-shadow: 0 8px 18px rgba(0,179,216,.25);
+  transition: transform .08s ease, filter .2s ease, box-shadow .2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-ugoke:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px rgba(0,179,216,.30);
+}
+
+.btn-ugoke-ghost{
+  background: #fff;
+  color: var(--u-turquesa);
+  border: 2px solid var(--u-turquesa);
+  border-radius: 12px;
+  padding:.55rem 1rem;
+  font-weight:700;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-ugoke-ghost:hover{
+  background: var(--u-turquesa);
+  color:#fff;
+}
+
+/* =================== Filtros =================== */
+.exercise-filters{
+  margin-top: 1rem;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.05);
+  padding: 1rem;
+}
+
+.exercise-filters label{
+  color: var(--u-text);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.exercise-filters input,
+.exercise-filters select{
+  border: 1px solid rgba(0,0,0,.15) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--u-text) !important;
+}
+.exercise-filters input:focus,
+.exercise-filters select:focus{
+  border-color: var(--u-turquesa) !important;
+  box-shadow: 0 0 0 .2rem rgba(0,179,216,.15) !important;
+}
+
+/* =================== Tabla (envoltorio) =================== */
+/* Replaced table-specific styling with card-friendly container styles so
+   components that render cards (no table markup) don't show thin table lines */
+.exercise-table-wrap{
+  margin: 1.25rem auto;
+  background: transparent; /* sin fondo tipo tabla */
+  border: none !important;
+  padding: 0.75rem 1rem 1.25rem 1rem;
+  max-width: 1200px; /* ancho máximo para la zona de ejercicios */
+  width: calc(100% - 2rem);
+  box-sizing: border-box;
+}
+
+/* Ajustes por punto de quiebre */
+@media (max-width: 1200px) {
+  .exercise-table-wrap{ max-width: 1000px; }
+}
+@media (max-width: 992px) {
+  .exercise-table-wrap{ max-width: 920px; }
+}
+@media (max-width: 768px) {
+  .exercise-table-wrap{ max-width: 680px; padding-left: .8rem; padding-right: .8rem; }
+}
+@media (max-width: 576px) {
+  .exercise-table-wrap{ padding-left: .6rem; padding-right: .6rem; }
+}
+
+/* Forzamos que las columnas internas usen todo el ancho del contenedor,
+   y que las cards se adapten y mantengan el espaciado */
+.exercise-table-wrap .row {
+  margin: 0 -0.5rem;
+}
+.exercise-table-wrap .col-md-6 {
+  padding: 0 0.5rem;
+  min-width: 0;
+}
+
+/* Si querés un layout de dos columnas, mantené la estructura .col-md-6
+   presente en ExerciseTable.jsx; el grid de Bootstrap se encargará del responsive. */
+
+/* La card que muestra el tipo (Fuerza / Movilidad) */
+.exercise-table-wrap .card {
+  border: none !important;
+  border-radius: 16px !important;
+  overflow: visible;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.06) !important;
+  background: #fff !important;
+}
+
+/* Header styles are now handled inline in ExerciseTable.jsx for better customization */
+
+/* Cuerpo del grupo - sin bordes entre items */
+.exercise-table-wrap .card .card-body {
+  background: transparent !important;
+  padding: .8rem 1rem 1rem 1rem !important;
+}
+
+/* Tarjetas internas (cada ejercicio): fondo blanco, bordes redondeados y sombra */
+.exercise-table-wrap .exercise-card {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06) !important;
+  padding: .9rem 1rem !important;
+  margin-bottom: .85rem;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+/* Hover sutil */
+.exercise-table-wrap .exercise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.09) !important;
+}
+
+/* Asegurar que las imágenes no rompan el layout y tengan borde redondeado */
+.exercise-table-wrap .exercise-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  margin-right: 12px;
+}
+
+/* Si alguna regla global aplica 'border-bottom' en .card-header o .card-body, la quitamos */
+.exercise-table-wrap .card-header,
+.exercise-table-wrap .card-body,
+.exercise-table-wrap .exercise-card {
+  border-bottom: none !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Pagination styles removed - not used in current component */
+
+/* =================== Estados =================== */
+.exercise-state{
+  margin-top: 1rem;
+  display:flex; align-items:center; gap:.6rem;
+  font-weight:600;
+  color: var(--u-text);
+}
+.exercise-state.error{ color: var(--u-danger); }
+
+.exercise-empty{
+  margin-top: 1rem;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  padding: 2rem 1rem;
+  text-align:center;
+  box-shadow: 0 8px 18px rgba(0,0,0,.06);
+}
+.exercise-empty .emoji{ font-size: 2rem; margin-bottom:.5rem; }
+.exercise-empty h3{ margin:0 0 .25rem; font-weight:800; color:var(--u-text); }
+.exercise-empty p{ margin:0 0 1rem; color:#5c7680; }
+
+/* =================== Modal (si usás Bootstrap modal) =================== */
+.exercise-modal .modal-content{
+  border-radius: 14px;
+  border:none;
+  box-shadow: 0 14px 40px rgba(0,0,0,.18);
+}
+.exercise-modal .modal-header{
+  background: linear-gradient(90deg, var(--u-turquesa), var(--u-turquesa-2));
+  color:#fff; border-bottom:none;
+}
+.exercise-modal .btn-primary{
+  background: var(--u-turquesa); border:none;
+}
+.exercise-modal .btn-primary:hover{
+  background: var(--u-turquesa-2);
+}
+
+/* =================== MODO OSCURO - EJERCICIOS =================== */
+
+body.dark-mode .exercise-header h2 {
+  color: #E8EEF2;
+}
+
+body.dark-mode .exercise-filters {
+  background: linear-gradient(145deg, #141B24 0%, #161E28 100%) !important;
+  border-color: #2D3947 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .exercise-filters label {
+  color: #A8B8C5 !important;
+}
+
+body.dark-mode .exercise-filters input,
+body.dark-mode .exercise-filters select {
+  background: #1C2633 !important;
+  color: #E8EEF2 !important;
+  border-color: #2D3947 !important;
+}
+
+body.dark-mode .exercise-filters input:focus,
+body.dark-mode .exercise-filters select:focus {
+  border-color: #4DB1E6 !important;
+  box-shadow: 0 0 0 0.2rem rgba(77, 177, 230, 0.25) !important;
+}
+
+body.dark-mode .exercise-table-wrap .card {
+  background: linear-gradient(145deg, #141B24 0%, #161E28 100%) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .exercise-table-wrap .exercise-card {
+  background: linear-gradient(135deg, #1C2633 0%, #1A2533 100%) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid #2D3947 !important;
+}
+
+body.dark-mode .exercise-table-wrap .exercise-card:hover {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6) !important;
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .exercise-card h5,
+body.dark-mode .exercise-card .fw-bold {
+  color: #E8EEF2 !important;
+}
+
+body.dark-mode .exercise-card p,
+body.dark-mode .exercise-card .text-muted {
+  color: #A8B8C5 !important;
+}
+
+body.dark-mode .exercise-card small {
+  color: #7A8A99 !important;
+}
+
+body.dark-mode .exercise-empty {
+  background: linear-gradient(145deg, #141B24 0%, #161E28 100%) !important;
+  border-color: #2D3947 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .exercise-empty h3 {
+  color: #E8EEF2 !important;
+}
+
+body.dark-mode .exercise-empty p {
+  color: #A8B8C5 !important;
+}
+
+body.dark-mode .exercise-state {
+  color: #E8EEF2 !important;
+}
+
+body.dark-mode .exercise-state.error {
+  color: #DC3545 !important;
+}
+
+/* =================== RESPONSIVE DESIGN - EJERCICIOS =================== */
+
+/* Tablets grandes */
+@media (max-width: 1200px) {
+  .exercise-header h2 {
+    font-size: 1.75rem;
+  }
+  
+  .btn-ugoke {
+    padding: 0.55rem 0.9rem;
+    font-size: 15px;
+  }
+  
+  .exercise-table-wrap {
+    max-width: 1000px;
+    padding: 0.7rem 0.9rem 1.15rem 0.9rem;
+  }
+  
+  .exercise-table-wrap .exercise-card img {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* Tablets medianos */
+@media (max-width: 992px) {
+  .exercise-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch !important;
+  }
+  
+  .exercise-header h2 {
+    font-size: 1.65rem;
+    text-align: center;
+  }
+  
+  .btn-ugoke {
+    width: 100%;
+    padding: 0.65rem;
+  }
+  
+  .exercise-filters {
+    padding: 0.9rem;
+  }
+  
+  .exercise-filters label {
+    font-size: 0.85rem;
+  }
+  
+  .exercise-table-wrap {
+    max-width: 920px;
+    padding: 0.65rem 0.85rem 1.1rem 0.85rem;
+  }
+  
+  .exercise-table-wrap .card {
+    border-radius: 14px !important;
+  }
+  
+  .exercise-table-wrap .exercise-card {
+    padding: 0.85rem 0.95rem !important;
+  }
+  
+  .exercise-table-wrap .exercise-card img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+  .exercise-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .btn-ugoke {
+    padding: 0.6rem;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  
+  .btn-ugoke-ghost {
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+  }
+  
+  .exercise-filters {
+    padding: 0.85rem;
+    border-radius: 12px;
+  }
+  
+  .exercise-filters label {
+    font-size: 0.8rem;
+  }
+  
+  .exercise-filters input,
+  .exercise-filters select {
+    font-size: 14px;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px !important;
+  }
+  
+  .exercise-table-wrap {
+    max-width: 680px;
+    padding: 0.6rem 0.8rem 1rem 0.8rem;
+    width: calc(100% - 1.6rem);
+  }
+  
+  .exercise-table-wrap .row {
+    margin: 0 -0.4rem;
+  }
+  
+  .exercise-table-wrap .col-md-6 {
+    padding: 0 0.4rem;
+  }
+  
+  .exercise-table-wrap .card {
+    border-radius: 12px !important;
+    margin-bottom: 0.75rem;
+  }
+  
+  .exercise-table-wrap .card-body {
+    padding: 0.7rem 0.85rem 0.85rem 0.85rem !important;
+  }
+  
+  .exercise-table-wrap .exercise-card {
+    padding: 0.8rem 0.9rem !important;
+    margin-bottom: 0.75rem;
+    border-radius: 10px !important;
+  }
+  
+  .exercise-table-wrap .exercise-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    margin-right: 10px;
+  }
+  
+  .exercise-empty {
+    padding: 1.75rem 0.9rem;
+    border-radius: 14px;
+  }
+  
+  .exercise-empty .emoji {
+    font-size: 1.75rem;
+  }
+  
+  .exercise-empty h3 {
+    font-size: 1.25rem;
+  }
+  
+  .exercise-empty p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles medianos */
+@media (max-width: 576px) {
+  .exercise-header h2 {
+    font-size: 1.35rem;
+  }
+  
+  .btn-ugoke {
+    padding: 0.55rem;
+    font-size: 13.5px;
+  }
+  
+  .exercise-filters {
+    padding: 0.75rem;
+    border-radius: 10px;
+  }
+  
+  .exercise-filters label {
+    font-size: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+  
+  .exercise-filters input,
+  .exercise-filters select {
+    font-size: 13px;
+    padding: 0.5rem 0.7rem;
+  }
+  
+  .exercise-table-wrap {
+    padding: 0.55rem 0.6rem 0.9rem 0.6rem;
+    width: calc(100% - 1.2rem);
+  }
+  
+  .exercise-table-wrap .row {
+    margin: 0 -0.3rem;
+  }
+  
+  .exercise-table-wrap .col-md-6 {
+    padding: 0 0.3rem;
+  }
+  
+  /* En móviles, forzar cards a columna única */
+  .exercise-table-wrap .col-md-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .exercise-table-wrap .card {
+    border-radius: 10px !important;
+    margin-bottom: 0.7rem;
+  }
+  
+  .exercise-table-wrap .card-header {
+    padding: 0.7rem 0.85rem !important;
+    font-size: 14px;
+  }
+  
+  .exercise-table-wrap .card-body {
+    padding: 0.65rem 0.75rem 0.75rem 0.75rem !important;
+  }
+  
+  .exercise-table-wrap .exercise-card {
+    padding: 0.75rem 0.8rem !important;
+    margin-bottom: 0.7rem;
+    border-radius: 9px !important;
+  }
+  
+  .exercise-table-wrap .exercise-card img {
+    width: 56px;
+    height: 56px;
+    border-radius: 7px;
+    margin-right: 9px;
+  }
+  
+  .exercise-table-wrap .exercise-card h5 {
+    font-size: 0.95rem;
+  }
+  
+  .exercise-table-wrap .exercise-card p,
+  .exercise-table-wrap .exercise-card small {
+    font-size: 0.8rem;
+  }
+  
+  .exercise-empty {
+    padding: 1.5rem 0.8rem;
+    border-radius: 12px;
+  }
+  
+  .exercise-empty .emoji {
+    font-size: 1.6rem;
+  }
+  
+  .exercise-empty h3 {
+    font-size: 1.15rem;
+  }
+  
+  .exercise-empty p {
+    font-size: 0.85rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .exercise-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .btn-ugoke {
+    padding: 0.5rem;
+    font-size: 13px;
+  }
+  
+  .exercise-filters {
+    padding: 0.7rem;
+  }
+  
+  .exercise-filters label {
+    font-size: 0.7rem;
+  }
+  
+  .exercise-filters input,
+  .exercise-filters select {
+    font-size: 12.5px;
+    padding: 0.45rem 0.65rem;
+  }
+  
+  .exercise-table-wrap {
+    padding: 0.5rem 0.55rem 0.85rem 0.55rem;
+    width: calc(100% - 1.1rem);
+  }
+  
+  .exercise-table-wrap .card {
+    border-radius: 9px !important;
+  }
+  
+  .exercise-table-wrap .card-header {
+    padding: 0.65rem 0.75rem !important;
+    font-size: 13px;
+  }
+  
+  .exercise-table-wrap .card-body {
+    padding: 0.6rem 0.7rem 0.7rem 0.7rem !important;
+  }
+  
+  .exercise-table-wrap .exercise-card {
+    padding: 0.7rem 0.75rem !important;
+    margin-bottom: 0.65rem;
+    border-radius: 8px !important;
+  }
+  
+  .exercise-table-wrap .exercise-card img {
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    margin-right: 8px;
+  }
+  
+  .exercise-table-wrap .exercise-card h5 {
+    font-size: 0.9rem;
+  }
+  
+  .exercise-table-wrap .exercise-card p,
+  .exercise-table-wrap .exercise-card small {
+    font-size: 0.75rem;
+  }
+  
+  .exercise-empty {
+    padding: 1.35rem 0.7rem;
+  }
+  
+  .exercise-empty .emoji {
+    font-size: 1.5rem;
+  }
+  
+  .exercise-empty h3 {
+    font-size: 1.05rem;
+  }
+  
+  .exercise-empty p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 400px) {
+  .exercise-header h2 {
+    font-size: 1.15rem;
+  }
+  
+  .btn-ugoke {
+    padding: 0.45rem;
+    font-size: 12.5px;
+  }
+  
+  .exercise-filters {
+    padding: 0.65rem;
+  }
+  
+  .exercise-table-wrap {
+    padding: 0.45rem 0.5rem 0.8rem 0.5rem;
+    width: calc(100% - 1rem);
+  }
+  
+  .exercise-table-wrap .exercise-card {
+    padding: 0.65rem 0.7rem !important;
+  }
+  
+  .exercise-table-wrap .exercise-card img {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .exercise-table-wrap .exercise-card h5 {
+    font-size: 0.85rem;
+  }
+  
+  .exercise-table-wrap .exercise-card p,
+  .exercise-table-wrap .exercise-card small {
+    font-size: 0.7rem;
+  }
+}
+
+/* Touch optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .btn-ugoke,
+  .btn-ugoke-ghost {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+  }
+  
+  .exercise-filters input,
+  .exercise-filters select {
+    min-height: 44px;
+  }
+  
+  .exercise-table-wrap .exercise-card {
+    padding: 0.9rem !important;
+  }
+}
+

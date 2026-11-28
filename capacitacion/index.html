@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capacitación Ugoke - Kinesiología</title>
+  <meta name="description" content="Aprendé a usar Ugoke paso a paso: cómo entrar, ver tus ejercicios y pedir ayuda a tu kinesiólogo.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Aplica el tema y el tamaño de letra guardados antes del primer pintado (evita el parpadeo) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = null;
+      var fontStep = NaN;
+      var altoContraste = false;
+      var dislexia = false;
+      try {
+        theme = localStorage.getItem('theme');
+        fontStep = parseInt(localStorage.getItem('fontStep'), 10);
+        altoContraste = localStorage.getItem('altoContraste') === '1';
+        dislexia = localStorage.getItem('dislexia') === '1';
+      } catch (e) {
+        // localStorage bloqueado: se usan los valores por defecto
+      }
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (theme === 'dark') root.classList.add('dark');
+      if (altoContraste) root.classList.add('alto-contraste');
+      if (dislexia) root.classList.add('dislexia');
+      if (!isNaN(fontStep)) root.style.setProperty('--font-scale', String(1 + Math.min(Math.max(fontStep, -1), 3) * 0.1));
+    })();
+  </script>
+
+  <!-- Google Fonts: Atkinson Hyperlegible (pensada para baja visión) y Besley (títulos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Besley:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-200">
+  <noscript>
+    <p style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.6">
+      Para usar la capacitación de Ugoke necesitás activar JavaScript en tu navegador.
+    </p>
+  </noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+### Variables
+@baseUrl = http://localhost:3000/api
+@dni = 30123456
+@email = test@example.com
+@codigo = 123456
+@token = 1
+
+### 1. Buscar email por DNI
+POST {{baseUrl}}/recuperar-contrasena/buscar-email
+Content-Type: application/json
+
+{
+  "dni": "{{dni}}"
+}
+
+### 2. Solicitar código de recuperación (confirmando email)
+POST {{baseUrl}}/recuperar-contrasena/solicitar
+Content-Type: application/json
+
+{
+  "dni": "{{dni}}",
+  "email": "{{email}}"
+}
+
+### 3. Verificar código de recuperación
+POST {{baseUrl}}/recuperar-contrasena/verificar-codigo
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "codigo": "{{codigo}}"
+}
+
+### 4. Resetear contraseña
+POST {{baseUrl}}/recuperar-contrasena/resetear
+Content-Type: application/json
+
+{
+  "token": "{{token}}",
+  "nuevaContrasena": "nuevaPassword123"
+}
+
+### ===== PRUEBAS CON DATOS REALES =====
+
+### Test con DNI que no existe
+POST {{baseUrl}}/recuperar-contrasena/buscar-email
+Content-Type: application/json
+
+{
+  "dni": "99999999"
+}
+
+### Test sin DNI
+POST {{baseUrl}}/recuperar-contrasena/buscar-email
+Content-Type: application/json
+
+{
+}
+
+### Test solicitud con email que no coincide
+POST {{baseUrl}}/recuperar-contrasena/solicitar
+Content-Type: application/json
+
+{
+  "dni": "{{dni}}",
+  "email": "otro-email@ejemplo.com"
+}
+
+### Compatibilidad: solicitud solo con email (flujo legado)
+POST {{baseUrl}}/recuperar-contrasena/solicitar
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+### Test código inválido
+POST {{baseUrl}}/recuperar-contrasena/verificar-codigo
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "codigo": "000000"
+}
+
+### Test email no coincide con código
+POST {{baseUrl}}/recuperar-contrasena/verificar-codigo
+Content-Type: application/json
+
+{
+  "email": "otro@ejemplo.com",
+  "codigo": "{{codigo}}"
+}
+
+### Test contraseña muy corta
+POST {{baseUrl}}/recuperar-contrasena/resetear
+Content-Type: application/json
+
+{
+  "token": "{{token}}",
+  "nuevaContrasena": "123"
+}

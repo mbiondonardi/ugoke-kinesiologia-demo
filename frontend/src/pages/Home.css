@@ -1,0 +1,1067 @@
+/* ============================
+   HOME PAGE STYLES
+   ============================ */
+
+.home-container {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto parallax sutil de fondo */
+.home-container::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(0, 179, 216, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: float 20s ease-in-out infinite;
+}
+
+.home-container::after {
+  content: '';
+  position: fixed;
+  bottom: -30%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+/* ============================
+   WELCOME HEADER
+   ============================ */
+/* 5 columnas en pantallas extra grandes */
+@media (min-width: 1200px) {
+  .col-xl-2-4 {
+    flex: 0 0 auto;
+    width: 20%;
+  }
+}
+
+.welcome-header {
+  padding: 2rem 0 1.5rem;
+  animation: slideInDown 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-header h1 {
+  position: relative;
+  display: inline-block;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #00B3D8 0%, #667eea 50%, #764ba2 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Modo oscuro para el header */
+body.dark-mode .welcome-header .lead {
+  color: #94a3b8 !important;
+}
+
+/* ============================
+   STAT CARDS
+   ============================ */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  animation: slideInCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes slideInCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Delay escalonado para las cards */
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+.stat-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* Brillo decorativo de fondo */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card:active {
+  transform: translateY(-4px) scale(1);
+}
+
+.stat-card-primary:hover {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+  border-color: rgba(13, 110, 253, 0.2);
+}
+
+.stat-card-success:hover {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.stat-card-warning:hover {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.stat-card-info:hover {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: rgba(13, 202, 240, 0.2);
+}
+
+.stat-card-danger:hover {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.stat-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  font-size: 30px;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.stat-card-primary .stat-icon {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+}
+
+.stat-card-success .stat-icon {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+}
+
+.stat-card-warning .stat-icon {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+}
+
+.stat-card-info .stat-icon {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+}
+
+.stat-card-danger .stat-icon {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.stat-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Dark mode para stat cards */
+body.dark-mode .stat-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .stat-card:hover {
+  background: linear-gradient(135deg, rgba(51, 65, 85, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .stat-value {
+  color: #f1f5f9;
+}
+
+body.dark-mode .stat-title {
+  color: #94a3b8;
+}
+
+/* ============================
+   CARDS
+   ============================ */
+.card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+.hover-shadow {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-shadow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Dark mode para cards */
+body.dark-mode .card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
+  border-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .hover-shadow:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .card-title {
+  color: #f1f5f9;
+}
+
+body.dark-mode .card-body {
+  color: #e2e8f0;
+}
+
+/* ============================
+   ESTADO BARS
+   ============================ */
+.estado-stats {
+  padding: 0.75rem 0;
+}
+
+.estado-bar-container {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.estado-bar-container:nth-child(1) { animation-delay: 0.5s; }
+.estado-bar-container:nth-child(2) { animation-delay: 0.6s; }
+.estado-bar-container:nth-child(3) { animation-delay: 0.7s; }
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.estado-bar-container .fw-medium {
+  font-size: 0.95rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.progress {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  height: 12px;
+  position: relative;
+}
+
+.progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.progress-bar {
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.estado-bar-container .badge {
+  font-weight: 600;
+  padding: 0.4em 0.75em;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark mode para estado bars */
+body.dark-mode .estado-bar-container .fw-medium {
+  color: #e2e8f0;
+}
+
+body.dark-mode .progress {
+  background-color: rgba(51, 65, 85, 0.5);
+}
+
+/* ============================
+   QUICK ACTION BUTTONS
+   ============================ */
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.quick-action-btn:hover::before {
+  left: 100%;
+}
+
+.quick-action-btn:hover {
+  transform: translateX(8px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.quick-action-btn:active {
+  transform: translateX(4px) scale(1);
+}
+
+.quick-action-primary:hover {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.quick-action-warning:hover {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.quick-action-info:hover {
+  border-color: #06b6d4;
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+}
+
+.quick-action-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 22px;
+  flex-shrink: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-action-btn:hover .quick-action-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.quick-action-primary .quick-action-icon {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+}
+
+.quick-action-warning .quick-action-icon {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+}
+
+.quick-action-info .quick-action-icon {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35);
+}
+
+.quick-action-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex-grow: 1;
+}
+
+.quick-action-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.quick-action-description {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.quick-action-btn .bi-chevron-right {
+  font-size: 1.25rem;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+}
+
+.quick-action-btn:hover .bi-chevron-right {
+  color: #64748b;
+  transform: translateX(4px);
+}
+
+/* Dark mode para quick actions */
+body.dark-mode .quick-action-btn {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .quick-action-btn:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .quick-action-label {
+  color: #f1f5f9;
+}
+
+body.dark-mode .quick-action-description {
+  color: #94a3b8;
+}
+
+/* ============================
+   LIST ITEMS
+   ============================ */
+.paciente-item,
+.plan-item {
+  border: none;
+  border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+  padding: 1.25rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.paciente-item::before,
+.plan-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #3b82f6 0%, #06b6d4 100%);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 0 3px 3px 0;
+}
+
+.paciente-item:hover::before,
+.plan-item:hover::before {
+  transform: scaleY(1);
+}
+
+.paciente-item:hover,
+.plan-item:hover {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.05) 0%, transparent 100%) !important;
+  padding-left: 1.25rem;
+  transform: translateX(2px);
+}
+
+.paciente-item:last-child,
+.plan-item:last-child {
+  border-bottom: none;
+}
+
+.avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-circle::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(45deg);
+  animation: avatarShine 3s infinite;
+}
+
+@keyframes avatarShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.paciente-item .fw-medium,
+.plan-item .fw-medium {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.paciente-item .badge,
+.plan-item .badge {
+  font-weight: 600;
+  padding: 0.4em 0.85em;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.plan-item .bi-star-fill {
+  animation: starPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.3));
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Dark mode para list items */
+body.dark-mode .paciente-item,
+body.dark-mode .plan-item {
+  border-bottom-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .paciente-item:hover,
+body.dark-mode .plan-item:hover {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%) !important;
+}
+
+body.dark-mode .paciente-item .fw-medium,
+body.dark-mode .plan-item .fw-medium {
+  color: #f1f5f9;
+}
+
+body.dark-mode .paciente-item small,
+body.dark-mode .plan-item small {
+  color: #94a3b8 !important;
+}
+
+/* ============================
+   RESPONSIVE ADJUSTMENTS
+   ============================ */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .welcome-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .quick-action-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .avatar-circle {
+    width: 46px;
+    height: 46px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-container::before,
+  .home-container::after {
+    display: none;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.85rem;
+    padding: 1.35rem 1rem;
+  }
+
+  .stat-content {
+    align-items: center;
+  }
+
+  .welcome-header {
+    padding: 1.5rem 0 1rem;
+  }
+
+  .welcome-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .welcome-header p {
+    font-size: 0.95rem;
+  }
+
+  .quick-action-btn {
+    padding: 1rem 1.25rem;
+  }
+
+  .quick-action-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .avatar-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================
+   ANIMATIONS & UTILITIES
+   ============================ */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.badge {
+  animation: fadeIn 0.4s ease;
+}
+
+/* Card title styles */
+.card-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.card-title i {
+  font-size: 1.15rem;
+}
+
+.text-muted {
+  color: #64748b !important;
+}
+
+body.dark-mode .text-muted {
+  color: #94a3b8 !important;
+}
+
+.list-group-flush > .list-group-item:first-child {
+  border-top: none;
+}
+
+/* Botones de "Ver todos" */
+.btn-outline-primary,
+.btn-outline-info {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-width: 2px;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+}
+
+.btn-outline-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-outline-info:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+/* Empty states mejorados */
+.card-body .bi-inbox {
+  opacity: 0.3;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Spinner loading mejorado */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3rem;
+}
+
+/* Dark mode para spinner */
+body.dark-mode .spinner-border {
+  border-color: rgba(94, 234, 212, 0.2);
+  border-right-color: #5eead4;
+}
+
+/* ============================
+   HOME PACIENTE - PLAN DESTACADO
+   ============================ */
+.plan-card-destacado {
+  position: relative;
+  animation: planCardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 20px 60px rgba(0, 119, 182, 0.3) !important;
+}
+
+@keyframes planCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.plan-card-destacado::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.plan-card-destacado:hover::before {
+  opacity: 1;
+}
+
+.plan-card-destacado .btn-light {
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 0.85rem 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.plan-card-destacado .btn-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark mode para plan destacado */
+body.dark-mode .plan-card-destacado {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0e7490 100%) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ============================
+   HOME PACIENTE - TARJETAS DE ACCESO
+   ============================ */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.home-container .col-md-6 > .card {
+  animation: cardFloatIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.home-container .col-md-6:first-child > .card {
+  animation-delay: 0.2s;
+}
+
+.home-container .col-md-6:last-child > .card {
+  animation-delay: 0.3s;
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Iconos de las tarjetas de acceso con animación */
+.home-container .rounded-circle {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-container .card:hover .rounded-circle {
+  transform: scale(1.1) rotate(-10deg);
+}
+
+.home-container .rounded-circle::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  animation: iconGlow 3s ease-in-out infinite;
+}
+
+@keyframes iconGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* ============================
+   HOME PACIENTE - CONSEJOS
+   ============================ */
+.home-container > .card:last-child {
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-container > .card:last-child li {
+  position: relative;
+  padding-left: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.home-container > .card:last-child li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.home-container > .card:last-child li:hover {
+  transform: translateX(5px);
+  color: #0f172a;
+}
+
+body.dark-mode .home-container > .card:last-child li:hover {
+  color: #f1f5f9;
+}
+
+/* Empty state para paciente sin plan */
+.home-container .bi-clipboard-x {
+  animation: emptyStatePulse 2s ease-in-out infinite;
+}
+
+@keyframes emptyStatePulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* Mejoras para badges de estado */
+.badge.bg-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+body.dark-mode .badge.bg-success {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
+}
+
+/* ============================
+   MEJORAS GENERALES MODO OSCURO
+   ============================ */
+body.dark-mode .btn-outline-primary {
+  border-color: #60a5fa;
+  color: #60a5fa;
+}
+
+body.dark-mode .btn-outline-primary:hover {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+body.dark-mode .btn-outline-info {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+body.dark-mode .btn-outline-info:hover {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: white;
+}

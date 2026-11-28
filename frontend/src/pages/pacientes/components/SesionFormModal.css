@@ -1,0 +1,107 @@
+/* Estilos para checkboxes en el formulario de sesión */
+
+/* Asegurar que los checkboxes se muestren correctamente */
+.modal .form-check-input {
+  width: 1.25em !important;
+  height: 1.25em !important;
+  min-width: 1.25em !important;
+  min-height: 1.25em !important;
+  background-color: #fff !important;
+  border: 2px solid #dee2e6 !important;
+  border-radius: 0.25em !important;
+  cursor: pointer !important;
+  margin-top: 0.125em !important;
+  vertical-align: top !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  background-image: none !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Estilo cuando el checkbox está enfocado */
+.modal .form-check-input:focus {
+  border-color: #00B3D8 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 0.25rem rgba(0, 179, 216, 0.25) !important;
+}
+
+/* Estilo cuando el checkbox está marcado */
+.modal .form-check-input:checked {
+  background-color: #00B3D8 !important;
+  border-color: #00B3D8 !important;
+}
+
+/* Marca de verificación (checkmark) para checkbox */
+.modal .form-check-input[type="checkbox"]:checked::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) rotate(45deg) !important;
+  width: 0.35em !important;
+  height: 0.65em !important;
+  border: solid white !important;
+  border-width: 0 2px 2px 0 !important;
+  display: block !important;
+}
+
+/* Estilo hover para checkboxes */
+.modal .form-check-input:hover:not(:checked) {
+  border-color: #00B3D8 !important;
+}
+
+/* Radio buttons */
+.modal .form-check-input[type="radio"] {
+  border-radius: 50% !important;
+}
+
+.modal .form-check-input[type="radio"]:checked::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 0.5em !important;
+  height: 0.5em !important;
+  border-radius: 50% !important;
+  background-color: white !important;
+  border: none !important;
+  display: block !important;
+}
+
+/* Mejorar el espaciado de los labels */
+.modal .form-check-label {
+  cursor: pointer !important;
+  user-select: none !important;
+  margin-left: 0.5rem !important;
+}
+
+/* Modo oscuro */
+body.dark-mode .modal .form-check-input {
+  background-color: #1F2937 !important;
+  border-color: #374151 !important;
+}
+
+body.dark-mode .modal .form-check-input:checked {
+  background-color: #4DB1E6 !important;
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .modal .form-check-input:focus {
+  border-color: #4DB1E6 !important;
+  box-shadow: 0 0 0 0.25rem rgba(77, 177, 230, 0.25) !important;
+}
+
+body.dark-mode .modal .form-check-input:hover:not(:checked) {
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .modal .form-check-label {
+  color: #E5E7EB !important;
+}

@@ -1,0 +1,15 @@
+/* Estilos para el user badge clickeable */
+.user-badge-clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-badge-clickable:hover {
+  background-color: #f8f9fa !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.user-badge-clickable:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,141 @@
+/* ===================================
+   ESTILOS GLOBALES PARA SELECT
+   =================================== */
+
+/* Modo Claro - Selectores personalizados */
+select.form-select,
+.filter-select,
+.form-control.form-select,
+select[class*="select"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  line-height: 1.8 !important;
+  height: auto !important;
+  font-size: 0.9375rem !important;
+  padding: 0.75rem 3rem 0.75rem 1.25rem !important;
+  background-color: #ffffff !important;
+  color: #2c3e50 !important;
+  border: 2px solid #e3e8ee !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+}
+
+select.form-select:focus,
+.filter-select:focus,
+.form-control.form-select:focus,
+select[class*="select"]:focus {
+  border-color: #00B3D8 !important;
+  box-shadow: 0 0 0 4px rgba(0, 179, 216, 0.12) !important;
+  outline: none !important;
+}
+
+/* ===================================
+   MODO OSCURO - SELECTORES
+   =================================== */
+
+/* Selectores en modo oscuro */
+[data-theme="dark"] select.form-select,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .form-control.form-select,
+[data-theme="dark"] select[class*="select"],
+body.dark-mode select.form-select,
+body.dark-mode .filter-select,
+body.dark-mode .form-control.form-select,
+body.dark-mode select[class*="select"] {
+  background-color: #1C2633 !important;
+  color: #E8EEF2 !important;
+  border-color: #2D3947 !important;
+  font-weight: 500 !important;
+}
+
+[data-theme="dark"] select.form-select:focus,
+[data-theme="dark"] .filter-select:focus,
+[data-theme="dark"] .form-control.form-select:focus,
+[data-theme="dark"] select[class*="select"]:focus,
+body.dark-mode select.form-select:focus,
+body.dark-mode .filter-select:focus,
+body.dark-mode .form-control.form-select:focus,
+body.dark-mode select[class*="select"]:focus {
+  border-color: #4DB1E6 !important;
+  box-shadow: 0 0 0 4px rgba(77, 177, 230, 0.15) !important;
+  outline: none !important;
+}
+
+/* Personalización adicional del dropdown */
+select.form-select::-webkit-scrollbar,
+.filter-select::-webkit-scrollbar {
+  width: 10px;
+}
+
+select.form-select::-webkit-scrollbar-track,
+.filter-select::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+select.form-select::-webkit-scrollbar-thumb,
+.filter-select::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00B3D8 0%, #00A6CA 100%);
+  border-radius: 10px;
+  border: 2px solid #f8f9fa;
+}
+
+select.form-select::-webkit-scrollbar-thumb:hover,
+.filter-select::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00A6CA 0%, #008FA8 100%);
+}
+
+/* Scrollbar modo oscuro */
+[data-theme="dark"] select.form-select::-webkit-scrollbar-track,
+[data-theme="dark"] .filter-select::-webkit-scrollbar-track,
+body.dark-mode select.form-select::-webkit-scrollbar-track,
+body.dark-mode .filter-select::-webkit-scrollbar-track {
+  background: #0B0F14;
+  border-radius: 10px;
+}
+
+[data-theme="dark"] select.form-select::-webkit-scrollbar-thumb,
+[data-theme="dark"] .filter-select::-webkit-scrollbar-thumb,
+body.dark-mode select.form-select::-webkit-scrollbar-thumb,
+body.dark-mode .filter-select::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4DB1E6 0%, #14C6E8 100%);
+  border-radius: 10px;
+  border: 2px solid #0B0F14;
+}
+
+[data-theme="dark"] select.form-select::-webkit-scrollbar-thumb:hover,
+[data-theme="dark"] .filter-select::-webkit-scrollbar-thumb:hover,
+body.dark-mode select.form-select::-webkit-scrollbar-thumb:hover,
+body.dark-mode .filter-select::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5FD3E9 0%, #4DB1E6 100%);
+}
+
+/* Mejor espaciado visual para el select */
+select.form-select,
+.filter-select,
+.form-control.form-select,
+select[class*="select"] {
+  min-height: 48px !important;
+}
+
+/* Asegurar que el texto se vea bien */
+select.form-select option,
+.filter-select option,
+.form-control.form-select option,
+select[class*="select"] option {
+  padding: 10px 16px;
+  line-height: 1.6;
+  font-size: inherit;
+}
+
+/* Mejora específica para Firefox */
+@-moz-document url-prefix() {
+  select.form-select,
+  .filter-select,
+  .form-control.form-select,
+  select[class*="select"] {
+    padding-right: 3rem !important;
+  }
+}

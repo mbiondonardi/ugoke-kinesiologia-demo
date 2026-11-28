@@ -1,0 +1,556 @@
+/* ==================== ESTILOS MEJORADOS PARA MODALES ==================== */
+
+/* Modal backdrop con blur */
+.modal-backdrop.show {
+  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Container del modal - Bootstrap y custom */
+.ugoke-modal .modal-content,
+.ugoke-modal.modal .modal-content {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8fafb 100%);
+}
+
+/* Header del modal - Bootstrap y custom */
+.ugoke-modal .modal-header,
+.ugoke-modal.modal .modal-header {
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+  border-bottom: none;
+  padding: 1.5rem 2rem;
+  position: relative;
+}
+
+.ugoke-modal .modal-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0) 0%, 
+    rgba(255,255,255,0.5) 50%, 
+    rgba(255,255,255,0) 100%);
+}
+
+.ugoke-modal .modal-title {
+  color: white;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.ugoke-modal .modal-title i {
+  font-size: 1.5rem;
+  opacity: 0.95;
+}
+
+.ugoke-modal .modal-header .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: all 0.2s ease;
+}
+
+.ugoke-modal .modal-header .btn-close:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+/* Body del modal */
+.ugoke-modal .modal-body {
+  padding: 2rem;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+/* Scrollbar del modal body */
+.ugoke-modal .modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ugoke-modal .modal-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.ugoke-modal .modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+  border-radius: 10px;
+}
+
+.ugoke-modal .modal-body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #00A6CA 0%, #009AB8 100%);
+}
+
+/* Labels de formulario */
+.ugoke-modal .form-label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ugoke-modal .form-label i {
+  color: #00B3D8;
+  font-size: 1rem;
+}
+
+/* Inputs y selects */
+.ugoke-modal .form-control,
+.ugoke-modal .form-select {
+  border: 2px solid #e8ecef;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.ugoke-modal .form-control:focus,
+.ugoke-modal .form-select:focus {
+  border-color: #00B3D8;
+  box-shadow: 0 0 0 0.2rem rgba(0, 179, 216, 0.15);
+  background-color: #ffffff;
+}
+
+.ugoke-modal .form-control:hover,
+.ugoke-modal .form-select:hover {
+  border-color: #00c5e8;
+}
+
+/* Textareas */
+.ugoke-modal textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Footer del modal */
+.ugoke-modal .modal-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 1.25rem 2rem;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8fafb 100%);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+/* Botones del modal */
+.ugoke-modal .modal-footer .btn {
+  border-radius: 10px;
+  padding: 0.65rem 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.ugoke-modal .modal-footer .btn-primary {
+  background: linear-gradient(135deg, #00B3D8 0%, #00A6CA 100%);
+  box-shadow: 0 4px 12px rgba(0, 179, 216, 0.25);
+}
+
+.ugoke-modal .modal-footer .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 179, 216, 0.35);
+}
+
+.ugoke-modal .modal-footer .btn-primary:active {
+  transform: translateY(0);
+}
+
+.ugoke-modal .modal-footer .btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.ugoke-modal .modal-footer .btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+/* Alertas dentro del modal */
+.ugoke-modal .alert {
+  border-radius: 10px;
+  border: none;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.ugoke-modal .alert-danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+}
+
+.ugoke-modal .alert-success {
+  background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+  color: white;
+}
+
+.ugoke-modal .alert i {
+  font-size: 1.25rem;
+}
+
+/* Secciones dentro del modal */
+.ugoke-modal .section-divider {
+  margin: 1.5rem 0;
+  border-bottom: 2px solid #e8ecef;
+  position: relative;
+}
+
+.ugoke-modal .section-divider::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, #00B3D8 0%, transparent 100%);
+}
+
+/* Grid de formularios más compacto */
+.ugoke-modal .row.g-3 {
+  row-gap: 1rem !important;
+  column-gap: 1rem !important;
+}
+
+/* Placeholder mejorado */
+.ugoke-modal .form-control::placeholder,
+.ugoke-modal .form-select::placeholder {
+  color: #adb5bd;
+  font-style: italic;
+}
+
+/* Estados disabled */
+.ugoke-modal .form-control:disabled,
+.ugoke-modal .form-select:disabled {
+  background-color: #f1f3f5;
+  border-color: #dee2e6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Loading spinner en botones */
+.ugoke-modal .spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.15em;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .ugoke-modal .modal-dialog {
+    margin: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+  
+  .ugoke-modal .modal-body {
+    padding: 1.75rem;
+    max-height: 62vh;
+  }
+  
+  .ugoke-modal .modal-header {
+    padding: 1.35rem 1.75rem;
+  }
+  
+  .ugoke-modal .modal-title {
+    font-size: 1.25rem;
+  }
+  
+  .ugoke-modal .modal-footer {
+    padding: 1.15rem 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ugoke-modal .modal-dialog {
+    margin: 0.75rem;
+    max-width: calc(100% - 1.5rem);
+  }
+  
+  .ugoke-modal .modal-body {
+    padding: 1.5rem;
+    max-height: 60vh;
+  }
+  
+  .ugoke-modal .modal-header {
+    padding: 1.25rem 1.5rem;
+  }
+  
+  .ugoke-modal .modal-footer {
+    padding: 1rem 1.5rem;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+  
+  .ugoke-modal .modal-footer .btn {
+    width: 100%;
+  }
+  
+  .ugoke-modal .modal-title {
+    font-size: 1.15rem;
+  }
+  
+  .ugoke-modal .form-label {
+    font-size: 0.85rem;
+  }
+  
+  .ugoke-modal .form-control,
+  .ugoke-modal .form-select {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  
+  .ugoke-modal textarea.form-control {
+    min-height: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ugoke-modal .modal-dialog {
+    margin: 0.5rem;
+    max-width: calc(100% - 1rem);
+  }
+  
+  .ugoke-modal .modal-content {
+    border-radius: 16px;
+  }
+  
+  .ugoke-modal .modal-body {
+    padding: 1.25rem;
+    max-height: 55vh;
+  }
+  
+  .ugoke-modal .modal-header {
+    padding: 1.15rem 1.25rem;
+    border-radius: 16px 16px 0 0;
+  }
+  
+  .ugoke-modal .modal-footer {
+    padding: 0.9rem 1.25rem;
+    gap: 0.5rem;
+  }
+  
+  .ugoke-modal .modal-title {
+    font-size: 1.05rem;
+    gap: 0.5rem;
+  }
+  
+  .ugoke-modal .modal-title i {
+    font-size: 1.25rem;
+  }
+  
+  .ugoke-modal .form-label {
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+  }
+  
+  .ugoke-modal .form-label i {
+    font-size: 0.9rem;
+  }
+  
+  .ugoke-modal .form-control,
+  .ugoke-modal .form-select {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+  }
+  
+  .ugoke-modal textarea.form-control {
+    min-height: 65px;
+  }
+  
+  .ugoke-modal .modal-footer .btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+  
+  .ugoke-modal .alert {
+    padding: 0.85rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+  }
+  
+  .ugoke-modal .row.g-3 {
+    row-gap: 0.875rem !important;
+    column-gap: 0.875rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ugoke-modal .modal-dialog {
+    margin: 0.25rem;
+    max-width: calc(100% - 0.5rem);
+  }
+  
+  .ugoke-modal .modal-content {
+    border-radius: 14px;
+  }
+  
+  .ugoke-modal .modal-body {
+    padding: 1rem;
+    max-height: 50vh;
+  }
+  
+  .ugoke-modal .modal-header {
+    padding: 1rem 1.15rem;
+    border-radius: 14px 14px 0 0;
+  }
+  
+  .ugoke-modal .modal-footer {
+    padding: 0.85rem 1.15rem;
+  }
+  
+  .ugoke-modal .modal-title {
+    font-size: 1rem;
+  }
+  
+  .ugoke-modal .modal-title i {
+    font-size: 1.15rem;
+  }
+  
+  .ugoke-modal .form-label {
+    font-size: 0.75rem;
+  }
+  
+  .ugoke-modal .form-control,
+  .ugoke-modal .form-select {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .ugoke-modal .modal-footer .btn {
+    padding: 0.55rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .ugoke-modal .modal-dialog {
+    margin: 0.15rem;
+    max-width: calc(100% - 0.3rem);
+  }
+  
+  .ugoke-modal .modal-title {
+    font-size: 0.95rem;
+  }
+  
+  .ugoke-modal .form-control,
+  .ugoke-modal .form-select {
+    font-size: 0.8rem;
+  }
+}
+
+/* Animación de entrada del modal */
+.ugoke-modal.modal.show .modal-dialog {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Campos requeridos */
+.ugoke-modal .form-label .text-danger {
+  color: #ff6b6b !important;
+  font-weight: 700;
+}
+
+/* Form text helper */
+.ugoke-modal .form-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ugoke-modal .form-text i {
+  color: #00B3D8;
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .ugoke-modal .modal-content,
+body.dark-mode .ugoke-modal.modal .modal-content {
+  background: linear-gradient(to bottom, #141B24 0%, #1C2633 100%) !important;
+}
+
+body.dark-mode .ugoke-modal .modal-header,
+body.dark-mode .ugoke-modal.modal .modal-header {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+}
+
+body.dark-mode .ugoke-modal .modal-body {
+  background: transparent !important;
+}
+
+body.dark-mode .ugoke-modal .form-label {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .ugoke-modal .form-control,
+body.dark-mode .ugoke-modal .form-select {
+  background: linear-gradient(135deg, #1C2633 0%, #141B24 100%) !important;
+  border-color: rgba(77, 177, 230, 0.3) !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .ugoke-modal .form-control:focus,
+body.dark-mode .ugoke-modal .form-select:focus {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: #4DB1E6 !important;
+  box-shadow: 0 0 0 0.2rem rgba(77, 177, 230, 0.25) !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .ugoke-modal .form-control::placeholder {
+  color: #6b7280 !important;
+}
+
+body.dark-mode .ugoke-modal .form-text {
+  color: #9ca3af !important;
+}
+
+body.dark-mode .ugoke-modal .form-text i {
+  color: #4DB1E6 !important;
+}
+
+body.dark-mode .ugoke-modal .modal-body::-webkit-scrollbar-track {
+  background: rgba(77, 177, 230, 0.1) !important;
+}
+
+body.dark-mode .ugoke-modal .modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+}
+
+body.dark-mode .ugoke-modal .modal-body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #3DA5D9 0%, #00B3D8 100%) !important;
+}

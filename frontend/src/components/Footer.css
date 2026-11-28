@@ -1,0 +1,228 @@
+/* Variables de color Ugoke */
+:root {
+  --u-turquesa: #00B3D8;
+  --u-turquesa-2: #00A6CA;
+  --u-celeste: #E9F9FD;
+  --u-blanco: #FFFFFF;
+  --u-text: #0E3A45;
+  --u-humo: #F8F9FA;
+}
+
+/* Footer container */
+.ugoke-footer {
+  background: linear-gradient(180deg, var(--u-text) 0%, #0a2a32 100%);
+  color: var(--u-blanco);
+  padding: 1.5rem 0 1rem;
+  margin-top: auto;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.ugoke-footer .row {
+  justify-content: center;
+  text-align: center;
+}
+
+.ugoke-footer .row > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Brand section */
+.ugoke-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.ugoke-footer-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px;
+}
+
+.ugoke-footer-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--u-turquesa);
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 179, 216, 0.3);
+}
+
+.ugoke-footer-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+  text-align: center;
+  max-width: 400px;
+}
+
+/* Headings */
+.ugoke-footer-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--u-turquesa);
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Links list */
+.ugoke-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ugoke-footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.ugoke-footer-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.ugoke-footer-link:hover {
+  color: var(--u-turquesa);
+  transform: translateX(5px);
+}
+
+/* Contact list */
+.ugoke-footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ugoke-footer-contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ugoke-footer-contact i {
+  color: var(--u-turquesa);
+  font-size: 1.1rem;
+  min-width: 20px;
+}
+
+.ugoke-footer-contact a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ugoke-footer-contact a:hover {
+  color: var(--u-turquesa);
+}
+
+/* Social links */
+.ugoke-footer-social {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.ugoke-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: var(--u-blanco);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.ugoke-social-link:hover {
+  background: var(--u-turquesa);
+  border-color: var(--u-turquesa);
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 179, 216, 0.4);
+}
+
+/* Divider */
+.ugoke-footer-divider {
+  border-color: rgba(255, 255, 255, 0.15);
+  margin: 1rem 0 0.75rem;
+  opacity: 0.5;
+}
+
+/* Bottom section */
+.ugoke-footer-bottom {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.ugoke-footer-bottom strong {
+  color: var(--u-turquesa);
+  font-weight: 700;
+}
+
+.ugoke-footer-bottom .text-danger {
+  color: #ff6b6b !important;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ugoke-footer {
+    padding: 1.25rem 0 0.75rem;
+  }
+
+  .ugoke-footer-brand {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ugoke-footer-description {
+    text-align: center;
+  }
+
+  .ugoke-footer-heading {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+
+  .ugoke-footer-links,
+  .ugoke-footer-contact {
+    text-align: center;
+  }
+
+  .ugoke-footer-social {
+    justify-content: center;
+  }
+
+  .ugoke-footer-contact li {
+    justify-content: center;
+  }
+}

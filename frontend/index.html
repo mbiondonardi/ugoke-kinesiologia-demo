@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/UgokeSinFondo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ugoke</title>
+    <style>
+      /* Prevenir flash blanco inicial */
+      html, body {
+        background-color: #f8f9fa;
+        margin: 0;
+        padding: 0;
+      }
+      /* Detectar modo oscuro del sistema */
+      @media (prefers-color-scheme: dark) {
+        html, body {
+          background-color: #0B0F14;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Script para aplicar dark-mode inmediatamente antes de que cargue React -->
+    <script>
+      (function() {
+        try {
+          const themeStorage = localStorage.getItem('theme-storage');
+          if (themeStorage) {
+            const theme = JSON.parse(themeStorage);
+            if (theme.state && theme.state.isDarkMode) {
+              document.body.classList.add('dark-mode');
+              document.documentElement.style.backgroundColor = '#0B0F14';
+            }
+          }
+        } catch (e) {
+          console.error('Error loading theme:', e);
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

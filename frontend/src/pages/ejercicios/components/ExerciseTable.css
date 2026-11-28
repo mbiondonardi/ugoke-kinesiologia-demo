@@ -1,0 +1,124 @@
+/* Estilos para layout de 2 ejercicios por fila */
+.exercise-card {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06) !important;
+  transition: transform .12s ease, box-shadow .12s ease;
+  height: 100%;
+}
+
+.exercise-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08) !important;
+}
+
+/* Responsive: en pantallas muy pequeñas, una sola columna */
+@media (max-width: 992px) {
+  .exercise-card {
+    border-radius: 10px !important;
+    box-shadow: 0 5px 16px rgba(0,0,0,0.05) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .exercise-card {
+    border-radius: 9px !important;
+    margin-bottom: 0.75rem;
+  }
+  
+  .exercise-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .exercise-card {
+    border-radius: 8px !important;
+  }
+  
+  .exercise-card .col-6 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .exercise-card {
+    border-radius: 7px !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05) !important;
+  }
+}
+
+/* Touch optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .menu-trigger-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Estilos para el menú desplegable */
+.exercise-menu {
+  animation: dropdownFadeIn 0.15s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Estilo para el botón de menú */
+.menu-trigger-btn:hover {
+  background-color: #f8f9fa !important;
+  border-color: #00B3D8 !important;
+}
+
+.menu-trigger-btn:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 179, 216, 0.25) !important;
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .exercise-card {
+  background: linear-gradient(145deg, #141B24 0%, #1C2633 100%) !important;
+  border: 1px solid rgba(77, 177, 230, 0.2) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .exercise-card:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+  border-color: rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .menu-trigger-btn {
+  background: linear-gradient(135deg, #1C2633 0%, #141B24 100%) !important;
+  border-color: rgba(77, 177, 230, 0.3) !important;
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .menu-trigger-btn:hover {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .menu-trigger-btn:focus {
+  box-shadow: 0 0 0 0.2rem rgba(77, 177, 230, 0.25) !important;
+}
+
+/* Header de tabla de ejercicios */
+.exercise-table-header {
+  background: #fff !important;
+}
+
+body.dark-mode .exercise-table-header {
+  background: linear-gradient(145deg, #141B24 0%, #1C2633 100%) !important;
+}

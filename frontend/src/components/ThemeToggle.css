@@ -1,0 +1,84 @@
+/**
+ * Estilos para el botón de toggle de tema - Diseño mejorado
+ */
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 119, 182, 0.1) 0%, rgba(0, 179, 216, 0.1) 100%);
+  color: #0077B6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.theme-toggle-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 119, 182, 0.2) 0%, rgba(0, 179, 216, 0.2) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.2);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.theme-icon {
+  transition: transform 0.4s ease;
+  width: 22px;
+  height: 22px;
+}
+
+.theme-toggle-btn:hover .theme-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Estilos para modo oscuro */
+body.dark-mode .theme-toggle-btn {
+  background: linear-gradient(135deg, rgba(77, 177, 230, 0.15) 0%, rgba(20, 198, 232, 0.15) 100%);
+  color: #4DB1E6;
+  border: 1px solid rgba(77, 177, 230, 0.2);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .theme-toggle-btn:hover {
+  background: linear-gradient(135deg, rgba(77, 177, 230, 0.25) 0%, rgba(20, 198, 232, 0.25) 100%);
+  border-color: rgba(77, 177, 230, 0.4);
+  box-shadow: 0 4px 16px rgba(77, 177, 230, 0.3);
+}
+
+body.dark-mode .theme-icon {
+  filter: drop-shadow(0 0 8px rgba(77, 177, 230, 0.5));
+}
+
+/* Animación al cambiar */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.theme-toggle-btn.changing .theme-icon {
+  animation: spin 0.6s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .theme-icon {
+    width: 20px;
+    height: 20px;
+  }
+}

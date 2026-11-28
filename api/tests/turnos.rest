@@ -1,0 +1,102 @@
+### Variables
+@baseUrl = http://localhost:3000/api
+@token = tu-token-jwt-aqui
+@profesionalId = 1
+@pacienteId = 1
+
+### Obtener todos los turnos
+GET {{baseUrl}}/turnos
+Authorization: Bearer {{token}}
+
+###
+
+### Obtener turnos por profesional
+GET {{baseUrl}}/turnos/profesional/{{profesionalId}}
+Authorization: Bearer {{token}}
+
+###
+
+### Obtener turnos por profesional con rango de fechas
+GET {{baseUrl}}/turnos/profesional/{{profesionalId}}?fechaInicio=2025-01-01&fechaFin=2025-12-31
+Authorization: Bearer {{token}}
+
+###
+
+### Obtener turnos libres de un profesional
+GET {{baseUrl}}/turnos/profesional/{{profesionalId}}/libres
+Authorization: Bearer {{token}}
+
+###
+
+### Obtener un turno por ID
+GET {{baseUrl}}/turnos/1
+Authorization: Bearer {{token}}
+
+###
+
+### Crear un turno libre
+POST {{baseUrl}}/turnos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "profesionalId": 1,
+  "sucursalId": 1,
+  "fechaHora": "2025-12-30T10:00:00",
+  "duracionMinutos": 60
+}
+
+###
+
+### Crear un turno con paciente asignado
+POST {{baseUrl}}/turnos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "profesionalId": 1,
+  "sucursalId": 1,
+  "fechaHora": "2025-12-30T14:00:00",
+  "duracionMinutos": 60,
+  "pacienteId": 1,
+  "motivo": "Consulta de seguimiento"
+}
+
+###
+
+### Asignar paciente a un turno libre
+PATCH {{baseUrl}}/turnos/1/asignar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "pacienteId": 1,
+  "motivo": "Primera consulta"
+}
+
+###
+
+### Liberar un turno (quitar paciente)
+PATCH {{baseUrl}}/turnos/1/liberar
+Authorization: Bearer {{token}}
+
+###
+
+### Actualizar un turno
+PUT {{baseUrl}}/turnos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fechaHora": "2025-12-30T11:00:00",
+  "duracionMinutos": 90,
+  "motivo": "Consulta extendida"
+}
+
+###
+
+### Eliminar un turno
+DELETE {{baseUrl}}/turnos/1
+Authorization: Bearer {{token}}
+
+###

@@ -1,0 +1,16 @@
+MODO CLARO
+Azul medico #0077B6
+Celeste claro #90E0EF
+Turquesa #00B3D8
+Gris Oscuro #333333
+Blanco humo #F8F9FA
+
+MODO OSCURO
+Fondo base (Negro humo): #0E1216
+Superficie / Contenedor: #15222E
+Primario (Azul médico): #4DB1E6
+Secundario (Turquesa): #14C6E8
+Acento (Celeste claro): #5FD3E9
+Texto primario: #E6F0F5
+Texto secundario: #B9C7D1
+Bordes / Divisor: #244152

@@ -1,0 +1,748 @@
+/* Encabezado del perfil con colores personalizados */
+.perfil-page .perfil-titulo {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%) !important;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: white !important;
+  border: none;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 2px 8px rgba(23, 162, 184, 0.2);
+}
+
+.perfil-page .perfil-titulo h5 {
+  color: white !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.perfil-page .perfil-titulo h5 i {
+  font-size: 1.3rem;
+}
+
+/* Botón de editar mejorado */
+.perfil-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #17A2B8;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.perfil-edit-btn i {
+  font-size: 16px;
+}
+
+.perfil-edit-btn:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: #138496;
+}
+
+.perfil-edit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.perfil-edit-btn span {
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 576px) {
+  .perfil-edit-btn span {
+    display: none;
+  }
+  
+  .perfil-edit-btn {
+    padding: 8px 12px;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .info-row strong {
+    min-width: auto;
+  }
+  
+  .info-row strong::before {
+    display: none;
+  }
+
+  .info-row span {
+    text-align: left;
+    padding-left: 0;
+  }
+  
+  .perfil-page .card-body {
+    padding: 1.25rem;
+  }
+}
+
+/* =================== RESPONSIVE DESIGN - PERFIL =================== */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .perfil-page .card {
+    border-radius: 14px;
+  }
+  
+  .perfil-page .perfil-titulo {
+    padding: 1.15rem 1.35rem;
+    border-radius: 14px 14px 0 0;
+  }
+  
+  .perfil-page .perfil-titulo h5 {
+    font-size: 1.05rem;
+  }
+  
+  .perfil-page .card-body {
+    padding: 1.5rem;
+  }
+  
+  .info-row {
+    padding: 0.9rem 1.15rem;
+  }
+  
+  .perfil-page .btn-primary {
+    padding: 11px 22px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+  .perfil-page {
+    padding-bottom: 1.75rem;
+  }
+  
+  .perfil-page .text-gradient {
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem !important;
+  }
+  
+  .perfil-page .card {
+    border-radius: 12px;
+  }
+  
+  .perfil-page .perfil-titulo {
+    padding: 1.1rem 1.25rem;
+    border-radius: 12px 12px 0 0;
+  }
+  
+  .perfil-page .perfil-titulo h5 {
+    font-size: 1rem;
+  }
+  
+  .perfil-page .perfil-titulo h5 i {
+    font-size: 1.2rem;
+  }
+  
+  .perfil-edit-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+  
+  .perfil-edit-btn i {
+    font-size: 15px;
+  }
+  
+  .perfil-page .card-body {
+    padding: 1.4rem;
+  }
+  
+  .info-row {
+    padding: 0.85rem 1.1rem;
+  }
+  
+  .info-row strong {
+    font-size: 0.9rem;
+    min-width: 110px;
+  }
+  
+  .info-row span {
+    font-size: 0.9rem;
+  }
+  
+  .info-row .badge {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .perfil-page .bg-secondary {
+    padding: 1.15rem 1.35rem;
+    border-radius: 12px 12px 0 0;
+  }
+  
+  .perfil-page .bg-secondary h5 {
+    font-size: 1rem;
+  }
+  
+  .perfil-page .bg-secondary h5 i {
+    font-size: 1.2rem;
+  }
+  
+  .perfil-page .btn-primary {
+    padding: 11px 20px;
+    font-size: 0.95rem;
+  }
+  
+  .perfil-page .alert-info {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+  
+  .perfil-page .text-muted {
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles medianos */
+@media (max-width: 576px) {
+  .perfil-page {
+    padding-bottom: 1.5rem;
+  }
+  
+  .perfil-page .text-gradient {
+    font-size: 1.6rem;
+    margin-bottom: 1.15rem !important;
+  }
+  
+  .perfil-page .card {
+    border-radius: 10px;
+  }
+  
+  .perfil-page .perfil-titulo {
+    padding: 1rem 1.15rem;
+    border-radius: 10px 10px 0 0;
+  }
+  
+  .perfil-page .perfil-titulo h5 {
+    font-size: 0.95rem;
+  }
+  
+  .perfil-edit-btn {
+    padding: 8px 12px;
+  }
+  
+  .perfil-page .card-body {
+    padding: 1.25rem;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .info-row strong {
+    min-width: auto;
+    font-size: 0.85rem;
+  }
+  
+  .info-row strong::before {
+    display: none;
+  }
+
+  .info-row span {
+    text-align: left;
+    padding-left: 0;
+    font-size: 0.85rem;
+  }
+  
+  .info-row .badge {
+    padding: 4px 11px;
+    font-size: 0.75rem;
+  }
+  
+  .perfil-page .bg-secondary {
+    padding: 1rem 1.15rem;
+    border-radius: 10px 10px 0 0;
+  }
+  
+  .perfil-page .bg-secondary h5 {
+    font-size: 0.95rem;
+  }
+  
+  .perfil-page .bg-secondary h5 i {
+    font-size: 1.1rem;
+  }
+  
+  .perfil-page .btn-primary {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    border-radius: 7px;
+  }
+  
+  .perfil-page .btn-primary i {
+    font-size: 1rem;
+  }
+  
+  .perfil-page .alert-info {
+    padding: 11px 13px;
+    font-size: 0.85rem;
+    border-radius: 7px;
+  }
+  
+  .perfil-page .text-muted {
+    font-size: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .perfil-page {
+    padding-bottom: 1.35rem;
+  }
+  
+  .perfil-page .text-gradient {
+    font-size: 1.5rem;
+    margin-bottom: 1rem !important;
+  }
+  
+  .perfil-page .card {
+    border-radius: 9px;
+  }
+  
+  .perfil-page .perfil-titulo {
+    padding: 0.9rem 1rem;
+    border-radius: 9px 9px 0 0;
+  }
+  
+  .perfil-page .perfil-titulo h5 {
+    font-size: 0.9rem;
+  }
+  
+  .perfil-page .perfil-titulo h5 i {
+    font-size: 1.05rem;
+  }
+  
+  .perfil-edit-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+  
+  .perfil-edit-btn i {
+    font-size: 14px;
+  }
+  
+  .perfil-page .card-body {
+    padding: 1.15rem;
+  }
+  
+  .info-row {
+    padding: 0.85rem 0.95rem;
+  }
+  
+  .info-row strong {
+    font-size: 0.8rem;
+  }
+  
+  .info-row span {
+    font-size: 0.8rem;
+  }
+  
+  .info-row .badge {
+    padding: 3px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .perfil-page .bg-secondary {
+    padding: 0.9rem 1rem;
+    border-radius: 9px 9px 0 0;
+  }
+  
+  .perfil-page .bg-secondary h5 {
+    font-size: 0.9rem;
+  }
+  
+  .perfil-page .bg-secondary h5 i {
+    font-size: 1.05rem;
+  }
+  
+  .perfil-page .btn-primary {
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+  }
+  
+  .perfil-page .btn-primary i {
+    font-size: 0.95rem;
+  }
+  
+  .perfil-page .alert-info {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .perfil-page .alert-info i {
+    font-size: 1rem;
+  }
+  
+  .perfil-page .text-muted {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 400px) {
+  .perfil-page .text-gradient {
+    font-size: 1.4rem;
+  }
+  
+  .perfil-page .perfil-titulo h5 {
+    font-size: 0.85rem;
+  }
+  
+  .perfil-page .card-body {
+    padding: 1rem;
+  }
+  
+  .info-row {
+    padding: 0.8rem 0.9rem;
+  }
+  
+  .perfil-page .btn-primary {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Touch optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .perfil-edit-btn {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+  }
+  
+  .perfil-page .btn-primary {
+    min-height: 48px;
+  }
+}
+
+.perfil-page .perfil-titulo .btn-light {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.perfil-page .perfil-titulo .btn-light:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.perfil-page {
+  padding-bottom: 2rem;
+}
+
+/* Título principal con gradiente */
+.perfil-page .text-gradient {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Tarjetas con mejor sombra y bordes */
+.perfil-page .card {
+  border-radius: 12px;
+  border: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.perfil-page .card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+.perfil-page .card-body {
+  padding: 1.75rem;
+}
+
+.perfil-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.info-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.info-row:hover {
+  background-color: rgba(23, 162, 184, 0.03);
+}
+
+.info-row:hover::before {
+  opacity: 1;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row strong {
+  color: #495057;
+  font-weight: 700;
+  min-width: 120px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-row strong::before {
+  content: '•';
+  color: #17A2B8;
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.info-row span {
+  color: #212529;
+  text-align: right;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Badge mejorado */
+.info-row .badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%) !important;
+  border: none;
+  box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+}
+
+/* Sección de seguridad mejorada */
+.perfil-page .bg-secondary {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px 12px 0 0;
+}
+
+.perfil-page .bg-secondary h5 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.perfil-page .bg-secondary h5 i {
+  font-size: 1.3rem;
+}
+
+/* Botón de cambiar contraseña mejorado */
+.perfil-page .btn-primary {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%) !important;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.perfil-page .btn-primary:hover {
+  background: linear-gradient(135deg, #138496 0%, #117a8b 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 162, 184, 0.4);
+}
+
+.perfil-page .btn-primary:active {
+  transform: translateY(0);
+}
+
+.perfil-page .btn-primary i {
+  font-size: 1.1rem;
+}
+
+/* Alert mejorado */
+.perfil-page .alert-info {
+  background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(19, 132, 150, 0.05) 100%);
+  border: none;
+  border-left: 4px solid #17A2B8;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(23, 162, 184, 0.1);
+}
+
+.perfil-page .alert-info i {
+  color: #17A2B8;
+  font-size: 1.1rem;
+}
+
+.perfil-page .text-muted {
+  color: #6c757d !important;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* ============================
+   MODO OSCURO - PERFIL
+   ============================ */
+
+body.dark-mode .perfil-page .text-gradient {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body.dark-mode .perfil-page .card {
+  background: linear-gradient(145deg, #1C2633 0%, #1e2a38 100%) !important;
+  border: 1px solid rgba(77, 177, 230, 0.15);
+}
+
+body.dark-mode .perfil-page .card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(77, 177, 230, 0.25);
+}
+
+body.dark-mode .perfil-page .info-row {
+  border-bottom-color: rgba(77, 177, 230, 0.1);
+}
+
+body.dark-mode .perfil-page .info-row:hover {
+  background-color: rgba(77, 177, 230, 0.05);
+}
+
+body.dark-mode .perfil-page .info-row::before {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%);
+}
+
+body.dark-mode .perfil-page .info-row strong {
+  color: #A8B8C5;
+}
+
+body.dark-mode .perfil-page .info-row strong::before {
+  color: #4DB1E6;
+}
+
+body.dark-mode .perfil-page .info-row span {
+  color: #E8EEF2;
+  font-weight: 500;
+}
+
+body.dark-mode .perfil-page .info-row .badge {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  box-shadow: 0 2px 8px rgba(77, 177, 230, 0.4);
+  color: white !important;
+}
+
+body.dark-mode .perfil-page .perfil-titulo {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  box-shadow: 0 2px 8px rgba(77, 177, 230, 0.3);
+}
+
+body.dark-mode .perfil-page .bg-secondary {
+  background: linear-gradient(135deg, #5a6268 0%, #495057 100%) !important;
+}
+
+body.dark-mode .perfil-page .btn-primary {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  box-shadow: 0 4px 12px rgba(77, 177, 230, 0.4);
+}
+
+body.dark-mode .perfil-page .btn-primary:hover {
+  background: linear-gradient(135deg, #3DA5D9 0%, #00B3D8 100%) !important;
+  box-shadow: 0 6px 16px rgba(77, 177, 230, 0.5);
+}
+
+body.dark-mode .perfil-page .alert-info {
+  background: linear-gradient(135deg, rgba(77, 177, 230, 0.15) 0%, rgba(20, 198, 232, 0.08) 100%);
+  border-left-color: #4DB1E6;
+  box-shadow: 0 2px 8px rgba(77, 177, 230, 0.2);
+}
+
+body.dark-mode .perfil-page .alert-info i {
+  color: #4DB1E6;
+}
+
+body.dark-mode .perfil-page .alert-info strong {
+  color: #E8EEF2;
+}
+
+body.dark-mode .perfil-page .text-muted {
+  color: #A8B8C5 !important;
+}
+
+body.dark-mode .perfil-edit-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .perfil-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: white;
+}
+
+body.dark-mode .perfil-page .perfil-titulo .btn-light {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+body.dark-mode .perfil-page .perfil-titulo .btn-light:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+

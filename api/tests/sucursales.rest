@@ -1,0 +1,68 @@
+### Test de Sucursales
+
+# Obtener todas las sucursales
+GET http://localhost:3000/api/sucursales
+
+###
+
+# Crear una nueva sucursal
+POST http://localhost:3000/api/sucursales
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "nombre": "Sucursal Norte",
+  "direccion": "Av. Libertador 456"
+}
+
+###
+
+# Actualizar una sucursal
+PUT http://localhost:3000/api/sucursales/sistema/1
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "nombre": "Sucursal Centro Actualizada",
+  "direccion": "Calle Nueva 789"
+}
+
+###
+
+# Obtener sucursales de un profesional (cambiar el ID)
+GET http://localhost:3000/api/sucursales/profesional/1
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+# Asignar sucursal existente a profesional
+POST http://localhost:3000/api/sucursales/profesional
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "profesionalId": 1,
+  "sucursalId": 1,
+  "diasAtencion": [1, 2, 3, 4, 5],
+  "horaInicio": "08:00",
+  "horaFin": "20:00"
+}
+
+###
+
+# Actualizar horarios de sucursal del profesional
+PUT http://localhost:3000/api/sucursales/1
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "diasAtencion": [1, 3, 5],
+  "horaInicio": "09:00",
+  "horaFin": "18:00"
+}
+
+###
+
+# Desactivar sucursal del profesional
+DELETE http://localhost:3000/api/sucursales/1
+Authorization: Bearer YOUR_TOKEN_HERE

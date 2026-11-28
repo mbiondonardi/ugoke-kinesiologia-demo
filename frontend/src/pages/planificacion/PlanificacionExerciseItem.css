@@ -1,0 +1,275 @@
+/* ============================
+   PLANIFICACION EXERCISE ITEM
+   ============================ */
+
+.planificacion-exercise-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.planificacion-exercise-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.planificacion-exercise-item .exercise-info {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.planificacion-exercise-item .fw-bold {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planificacion-exercise-item .text-muted {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+/* Estilos para los badges de detalles */
+.planificacion-exercise-item .ejercicio-detalles {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.planificacion-exercise-item .detalle-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  background: linear-gradient(135deg, #ffffff 0%, #F8F9FA 100%);
+  border: 1.5px solid #dee2e6;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #495057;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.planificacion-exercise-item:hover .detalle-badge {
+  background: linear-gradient(135deg, #90E0EF 0%, #ffffff 100%);
+  border-color: #0077B6;
+  color: #0077B6;
+}
+
+/* Mantener compatibilidad con estilos anteriores */
+.planificacion-exercise-item .exercise-details {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.planificacion-exercise-item .text-secondary {
+  color: #6c757d !important;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ============================
+   DARK MODE
+   ============================ */
+
+body.dark-mode .planificacion-exercise-item .detalle-badge {
+  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+  border-color: #4A5F7F;
+  color: #B9C7D1;
+}
+
+body.dark-mode .planificacion-exercise-item:hover .detalle-badge {
+  background: linear-gradient(135deg, #0077B6 0%, #00B3D8 100%);
+  border-color: #00B3D8;
+  color: #E6F0F5;
+}
+
+body.dark-mode .planificacion-exercise-item .text-secondary {
+  color: #A8B8C5 !important;
+}
+
+body.dark-mode .planificacion-exercise-item .fw-bold {
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .planificacion-exercise-item .text-muted {
+  color: #B9C7D1 !important;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .planificacion-exercise-item {
+    flex-wrap: wrap;
+    padding: 0.85rem;
+    gap: 0.65rem;
+  }
+  
+  .planificacion-exercise-item img {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .planificacion-exercise-item .fw-bold {
+    font-size: 0.9rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  
+  .planificacion-exercise-item .text-muted {
+    font-size: 0.8rem;
+  }
+  
+  .planificacion-exercise-item .ejercicio-detalles {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+  
+  .planificacion-exercise-item .detalle-badge {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+  }
+  
+  /* Mantener compatibilidad con estilos anteriores */
+  .planificacion-exercise-item .exercise-details {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+  
+  .planificacion-exercise-item .text-secondary {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background: rgba(108, 117, 125, 0.1);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  
+  body.dark-mode .planificacion-exercise-item .text-secondary {
+    background: rgba(77, 177, 230, 0.15);
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 576px) {
+  .planificacion-exercise-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  
+  .planificacion-exercise-item img {
+    width: 64px;
+    height: 64px;
+    align-self: center;
+  }
+  
+  .planificacion-exercise-item .exercise-info {
+    text-align: center;
+  }
+  
+  .planificacion-exercise-item .fw-bold {
+    font-size: 0.95rem;
+  }
+  
+  .planificacion-exercise-item .text-muted {
+    font-size: 0.8rem;
+  }
+  
+  .planificacion-exercise-item .ejercicio-detalles {
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  
+  .planificacion-exercise-item .detalle-badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+  
+  /* Mantener compatibilidad con estilos anteriores */
+  .planificacion-exercise-item .exercise-details {
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  
+  .planificacion-exercise-item .text-secondary {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+  }
+  
+  .planificacion-exercise-item .d-flex.gap-2.flex-shrink-0 {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .planificacion-exercise-item .btn-sm {
+    flex: 1;
+    font-size: 0.8rem;
+    padding: 0.5rem;
+  }
+}
+
+/* Móviles medianos */
+@media (max-width: 480px) {
+  .planificacion-exercise-item {
+    padding: 0.9rem;
+  }
+  
+  .planificacion-exercise-item img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .planificacion-exercise-item .fw-bold {
+    font-size: 0.9rem;
+  }
+  
+  .planificacion-exercise-item .text-muted {
+    font-size: 0.75rem;
+  }
+  
+  .planificacion-exercise-item .detalle-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+  }
+  
+  /* Mantener compatibilidad con estilos anteriores */
+  .planificacion-exercise-item .text-secondary {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+  }
+  
+  .planificacion-exercise-item .btn-sm {
+    font-size: 0.75rem;
+    padding: 0.45rem;
+  }
+}
+
+/* Touch optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .planificacion-exercise-item .btn-sm {
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+  }
+  
+  .planificacion-exercise-item .text-secondary {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

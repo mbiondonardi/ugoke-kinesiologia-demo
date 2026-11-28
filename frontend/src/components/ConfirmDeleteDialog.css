@@ -1,0 +1,236 @@
+/* Overlay de fondo */
+.confirm-delete-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10050;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Card principal */
+.confirm-delete-card {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 32px 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease-out;
+  border: 3px solid #dc3545;
+  position: relative;
+  z-index: 10051;
+}
+
+/* Logo */
+.confirm-delete-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  padding: 20px;
+  border-radius: 16px 16px 0 0;
+  margin: -40px -32px 24px -32px;
+}
+
+.confirm-delete-logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Hace el logo blanco */
+}
+
+/* Contenido principal */
+.confirm-delete-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+/* Icono de tacho de basura */
+.confirm-delete-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #FFE5E5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #dc3545;
+}
+
+.confirm-delete-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* Mensaje */
+.confirm-delete-message {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Contenedor de botones */
+.confirm-delete-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Estilos de botones */
+.confirm-delete-btn {
+  flex: 1;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.confirm-delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-delete-btn:active {
+  transform: translateY(0);
+}
+
+/* Botón cancelar */
+.confirm-delete-btn-cancel {
+  background-color: white;
+  color: #6c757d;
+  border: 2px solid #6c757d;
+}
+
+.confirm-delete-btn-cancel:hover {
+  background-color: #f8f9fa;
+  border-color: #5a6268;
+  color: #5a6268;
+}
+
+/* Botón eliminar */
+.confirm-delete-btn-confirm {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.confirm-delete-btn-confirm:hover {
+  background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .confirm-delete-card {
+    padding: 32px 24px 24px;
+    width: 95%;
+  }
+
+  .confirm-delete-logo {
+    padding: 16px;
+    margin: -32px -24px 20px -24px;
+  }
+
+  .confirm-delete-logo img {
+    height: 48px;
+  }
+
+  .confirm-delete-message {
+    font-size: 20px;
+  }
+
+  .confirm-delete-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .confirm-delete-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .confirm-delete-buttons {
+    flex-direction: column;
+  }
+
+  .confirm-delete-btn {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .confirm-delete-card {
+  background: linear-gradient(145deg, #141B24 0%, #1C2633 100%) !important;
+  border-color: #ef4444 !important;
+}
+
+body.dark-mode .confirm-delete-logo {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+}
+
+body.dark-mode .confirm-delete-icon {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #ef4444 !important;
+}
+
+body.dark-mode .confirm-delete-message {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .confirm-delete-btn-cancel {
+  background: linear-gradient(135deg, #1C2633 0%, #141B24 100%) !important;
+  color: #9ca3af !important;
+  border-color: rgba(156, 163, 175, 0.3) !important;
+}
+
+body.dark-mode .confirm-delete-btn-cancel:hover {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: #9ca3af !important;
+}

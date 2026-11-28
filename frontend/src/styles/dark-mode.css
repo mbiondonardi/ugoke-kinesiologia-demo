@@ -1,0 +1,1213 @@
+/**
+ * ============================================
+ * MODO OSCURO - UGOKE
+ * Diseño moderno y elegante con degradados
+ * ============================================
+ */
+
+/* ========================================
+   VARIABLES CSS
+   ======================================== */
+
+:root {
+  --bg-base: #F8F9FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --color-primary: #0077B6;
+  --color-secondary: #00B3D8;
+  --color-accent: #90E0EF;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --border-color: #dee2e6;
+  --border-subtle: #e9ecef;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode {
+  --bg-base: #0B0F14;
+  --bg-surface: #141B24;
+  --bg-elevated: #1C2633;
+  --color-primary: #4DB1E6;
+  --color-secondary: #14C6E8;
+  --color-accent: #5FD3E9;
+  --text-primary: #E8EEF2;
+  --text-secondary: #A8B8C5;
+  --text-muted: #7A8A99;
+  --border-color: #2D3947;
+  --border-subtle: #1F2937;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+body.dark-mode {
+  background-color: var(--bg-base) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .bg-white {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .bg-light {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ========================================
+   TARJETAS Y CONTENEDORES
+   ======================================== */
+
+body.dark-mode .card {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+body.dark-mode .card:hover {
+  box-shadow: var(--shadow-md) !important;
+  transform: translateY(-2px);
+}
+
+body.dark-mode .card-header {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .card-footer {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .card-body {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+/* ========================================
+   MODALES
+   ======================================== */
+
+body.dark-mode .modal-content {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+body.dark-mode .modal-header {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .modal-footer {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* Forzar footer oscuro en todos los modales con más especificidad */
+body.dark-mode .modal .modal-footer,
+body.dark-mode .modal-dialog .modal-footer,
+body.dark-mode .modal-content .modal-footer,
+body.dark-mode div[class*="modal"] .modal-footer,
+body.dark-mode .sticky-bottom {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  background-color: var(--bg-elevated) !important;
+}
+
+/* Forzar con selectores de atributo para mayor especificidad */
+body.dark-mode [class="modal-footer"],
+body.dark-mode [class*="modal-footer"],
+body.dark-mode div.modal-footer,
+body.dark-mode .modal-content > .modal-footer,
+body.dark-mode form > .modal-footer {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  background-color: var(--bg-elevated) !important;
+  border-top-color: var(--border-color) !important;
+}
+
+body.dark-mode .modal-title {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .modal-body {
+  background-color: transparent !important;
+}
+
+body.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.8;
+}
+
+body.dark-mode .btn-close:hover {
+  opacity: 1;
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+
+body.dark-mode .navbar {
+  background: linear-gradient(90deg, #141B24 0%, #1A2533 100%) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .navbar .rounded-pill {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .navbar .user-badge-clickable:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--color-primary) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(77, 177, 230, 0.2) !important;
+}
+
+/* ========================================
+   FORMULARIOS
+   ======================================== */
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: var(--bg-elevated) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  background-color: var(--bg-surface) !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(77, 177, 230, 0.25) !important;
+}
+
+body.dark-mode .form-control::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.7;
+}
+
+body.dark-mode .form-label {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+}
+
+body.dark-mode .form-text {
+  color: var(--text-muted) !important;
+}
+
+body.dark-mode .form-check-input {
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .form-check-input:checked {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+
+body.dark-mode .btn-primary {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(77, 177, 230, 0.3) !important;
+  font-weight: 500;
+}
+
+body.dark-mode .btn-primary:hover {
+  background: linear-gradient(135deg, #5FC0F0 0%, #25D0F2 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(77, 177, 230, 0.5) !important;
+}
+
+body.dark-mode .btn-secondary {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .btn-secondary:hover {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+body.dark-mode .btn-outline-primary {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  background-color: transparent !important;
+}
+
+body.dark-mode .btn-outline-primary:hover {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+body.dark-mode .btn-outline-secondary {
+  color: var(--text-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.dark-mode .btn-danger {
+  background: linear-gradient(135deg, #DC3545 0%, #C82333 100%) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .btn-danger:hover {
+  background: linear-gradient(135deg, #E84755 0%, #D23443 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(220, 53, 69, 0.4) !important;
+}
+
+body.dark-mode .btn-success {
+  background: linear-gradient(135deg, #198754 0%, #157347 100%) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .btn-warning {
+  background: linear-gradient(135deg, #FFC107 0%, #FFB300 100%) !important;
+  border: none !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .btn-info {
+  background: linear-gradient(135deg, #0DCAF0 0%, #0BB5D6 100%) !important;
+  border: none !important;
+  color: #000000 !important;
+}
+
+/* ========================================
+   TABLAS
+   ======================================== */
+
+body.dark-mode .table {
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .table thead th {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+  font-weight: 600;
+}
+
+body.dark-mode .table tbody tr {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .table tbody tr:hover {
+  background-color: var(--bg-elevated) !important;
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(28, 38, 51, 0.5) !important;
+}
+
+body.dark-mode .table td,
+body.dark-mode .table th {
+  border-color: var(--border-subtle) !important;
+}
+
+/* ========================================
+   LISTAS Y DROPDOWNS
+   ======================================== */
+
+body.dark-mode .list-group-item {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+body.dark-mode .list-group-item:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.dark-mode .list-group-item.active {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+  border-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .dropdown-menu {
+  background: linear-gradient(145deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+body.dark-mode .dropdown-item {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--color-primary) !important;
+}
+
+body.dark-mode .dropdown-divider {
+  border-color: var(--border-color) !important;
+}
+
+/* ========================================
+   NAVEGACIÓN Y TABS
+   ======================================== */
+
+body.dark-mode .nav-tabs {
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+body.dark-mode .nav-tabs .nav-link {
+  color: var(--text-secondary) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  font-weight: 500;
+}
+
+body.dark-mode .nav-tabs .nav-link:hover {
+  color: var(--color-primary) !important;
+  border-color: transparent transparent var(--color-primary) !important;
+}
+
+body.dark-mode .nav-tabs .nav-link.active {
+  color: var(--color-primary) !important;
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--border-color) var(--border-color) var(--bg-surface) !important;
+  border-bottom-width: 2px !important;
+}
+
+body.dark-mode .nav-pills .nav-link {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .nav-pills .nav-link:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .nav-pills .nav-link.active {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* ========================================
+   BADGES Y ALERTS
+   ======================================== */
+
+body.dark-mode .badge {
+  font-weight: 600;
+}
+
+body.dark-mode .badge.bg-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .badge.bg-secondary {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode .badge.bg-success {
+  background: linear-gradient(135deg, #198754 0%, #157347 100%) !important;
+}
+
+body.dark-mode .badge.bg-danger {
+  background: linear-gradient(135deg, #DC3545 0%, #C82333 100%) !important;
+}
+
+body.dark-mode .badge.bg-warning {
+  background: linear-gradient(135deg, #FFC107 0%, #FFB300 100%) !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .alert {
+  border: 1px solid var(--border-color) !important;
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+}
+
+body.dark-mode .alert-info {
+  background: linear-gradient(135deg, rgba(77, 177, 230, 0.15) 0%, rgba(20, 198, 232, 0.1) 100%) !important;
+  color: var(--color-primary) !important;
+  border: 1px solid rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .alert-warning {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 179, 0, 0.1) 100%) !important;
+  color: #FFC107 !important;
+  border: 1px solid rgba(255, 193, 7, 0.3) !important;
+}
+
+body.dark-mode .alert-danger {
+  background: linear-gradient(135deg, rgba(220, 53, 69, 0.15) 0%, rgba(200, 35, 51, 0.1) 100%) !important;
+  color: #DC3545 !important;
+  border: 1px solid rgba(220, 53, 69, 0.3) !important;
+}
+
+body.dark-mode .alert-success {
+  background: linear-gradient(135deg, rgba(25, 135, 84, 0.15) 0%, rgba(21, 115, 71, 0.1) 100%) !important;
+  color: #198754 !important;
+  border: 1px solid rgba(25, 135, 84, 0.3) !important;
+}
+
+/* ========================================
+   TEXTOS
+   ======================================== */
+
+body.dark-mode .text-muted {
+  color: var(--text-muted) !important;
+}
+
+body.dark-mode .text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .text-dark {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .text-body {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+body.dark-mode p {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode strong,
+body.dark-mode .fw-bold {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+body.dark-mode .fw-medium {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+body.dark-mode small,
+body.dark-mode .small {
+  color: var(--text-muted) !important;
+}
+
+/* ========================================
+   BORDES Y SEPARADORES
+   ======================================== */
+
+body.dark-mode .border {
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .border-top {
+  border-top-color: var(--border-color) !important;
+}
+
+body.dark-mode .border-bottom {
+  border-bottom-color: var(--border-color) !important;
+}
+
+body.dark-mode .border-start {
+  border-left-color: var(--border-color) !important;
+}
+
+body.dark-mode .border-end {
+  border-right-color: var(--border-color) !important;
+}
+
+body.dark-mode hr {
+  border-color: var(--border-color) !important;
+  opacity: 0.3;
+}
+
+/* ========================================
+   SIDEBAR Y NAVEGACIÓN LATERAL
+   ======================================== */
+
+body.dark-mode .sidebar,
+body.dark-mode aside {
+  background: linear-gradient(180deg, #141B24 0%, #1A2533 100%) !important;
+  border-right: 1px solid var(--border-color) !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+
+/* Hacer que cada enlace sea una caja aislada y evitar que sus sombras se superpongan */
+body.dark-mode .sidebar .nav-link {
+  color: var(--text-secondary) !important;
+  border-radius: 8px;
+  margin: 6px 8px; /* algo más de separación entre items */
+  padding: 10px 16px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  position: relative; /* necesario para controlar stacking */
+  z-index: 0; /* base */
+  overflow: hidden; /* recortar cualquier sombreado interno si aplica */
+}
+
+/* Evitar box-shadow exterior que se superponga: usar inset para resaltado interno */
+body.dark-mode .sidebar .nav-link:hover {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--color-primary) !important;
+  transform: translateX(4px);
+  /* usar sombreado interno en lugar de externo para no tapar elementos adyacentes */
+  box-shadow: inset 0 0 0 1px rgba(77, 177, 230, 0.08) !important;
+}
+
+body.dark-mode .sidebar .nav-link.active {
+  background: linear-gradient(135deg, rgba(77, 177, 230, 0.15) 0%, rgba(20, 198, 232, 0.1) 100%) !important;
+  color: var(--color-primary) !important;
+  border-left: 3px solid var(--color-primary) !important;
+  font-weight: 600;
+}
+
+/* FORZAR OVERRIDE: eliminar sombras exteriores que vienen desde CSS compilado (#sidebar)
+   Algunas reglas en el CSS compilado usan selectors con id (#sidebar) y box-shadow
+   exterior — esas sombras pueden superponerse a elementos vecinos. Aquí anulamos
+   la sombra exterior en hover y usamos sombra interna / borde para resaltar. */
+body.dark-mode #sidebar {
+  isolation: isolate; /* evitar que hijos creen stacking contexts que se muestren por encima */
+}
+
+/* Anular regla más específica que viene en dist: #sidebar .nav-link:not(.active):hover */
+body.dark-mode #sidebar .nav-link:not(.active):hover {
+  /* quitar sombra exterior por completo */
+  box-shadow: none !important;
+  /* mantener el fondo y color que quieras (se puede ajustar) */
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--color-primary) !important;
+  transform: translateX(4px) !important; /* mantener movimiento sutil */
+  /* usar borde interno / inset para resaltar sin overlap */
+  box-shadow: inset 0 0 0 1px rgba(77, 177, 230, 0.08) !important;
+  z-index: 1 !important;
+}
+
+/* Asegurar que el active mantenga su estilo pero sin sombra que cubra vecinos */
+body.dark-mode #sidebar .nav-link.active {
+  box-shadow: none !important;
+  border-left: 3px solid var(--color-primary) !important;
+  z-index: 1 !important;
+}
+
+/* Botón de colapsar sidebar en modo oscuro */
+body.dark-mode .sidebar-collapse-btn {
+  background: linear-gradient(135deg, #141B24 0%, #1A2533 100%) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 
+    2px 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(77, 177, 230, 0.3),
+    inset 0 1px 2px rgba(77, 177, 230, 0.1) !important;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+body.dark-mode ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: var(--bg-base);
+  border-radius: 6px;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--border-color) 0%, #1A2533 100%);
+  border-radius: 6px;
+  border: 2px solid var(--bg-base);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+/* ========================================
+   ACORDEONES
+   ======================================== */
+
+body.dark-mode .accordion-item {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border: 1px solid var(--border-color) !important;
+  margin-bottom: 8px;
+}
+
+body.dark-mode .accordion-button {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+body.dark-mode .accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, rgba(77, 177, 230, 0.15) 0%, rgba(20, 198, 232, 0.1) 100%) !important;
+  color: var(--color-primary) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--color-primary) !important;
+}
+
+body.dark-mode .accordion-button::after {
+  filter: brightness(0) invert(1);
+}
+
+body.dark-mode .accordion-body {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ========================================
+   PROGRESS BARS
+   ======================================== */
+
+body.dark-mode .progress {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border-color);
+}
+
+/* Permitir que las barras usen su color (inline style o clases .bg-*) en modo oscuro.
+   La regla anterior forzaba un gradiente turquesa con !important, por eso todas
+   las barras aparecían turquesa aunque pasaras un color rojo/verde/amarillo.
+   Aquí removemos el gradiente global y definimos variantes explícitas para los
+   casos estándar (success/danger/warning/info). */
+body.dark-mode .progress-bar {
+  /* No usar !important aquí para permitir que un color inline (style={{backgroundColor}})
+     definido desde React tenga prioridad. */
+  background: none;
+}
+
+/* Variantes de progreso en modo oscuro (mantienen colores semánticos) */
+body.dark-mode .progress-bar.bg-success,
+body.dark-mode .progress-bar.bg-success[style] {
+  background: linear-gradient(90deg, #198754 0%, #157347 100%) !important;
+}
+
+body.dark-mode .progress-bar.bg-danger,
+body.dark-mode .progress-bar.bg-danger[style] {
+  background: linear-gradient(90deg, #DC3545 0%, #C82333 100%) !important;
+}
+
+body.dark-mode .progress-bar.bg-warning,
+body.dark-mode .progress-bar.bg-warning[style] {
+  background: linear-gradient(90deg, #FFC107 0%, #FFB300 100%) !important;
+}
+
+body.dark-mode .progress-bar.bg-info,
+body.dark-mode .progress-bar.bg-info[style] {
+  background: linear-gradient(90deg, #0DCAF0 0%, #0BB5D6 100%) !important;
+}
+
+/* También permitir que las barras que reciben color inline (style={{backgroundColor}})
+   se muestren correctamente: anulamos el background global para que el inline funcione. */
+
+/* ========================================
+   PAGINACIÓN
+   ======================================== */
+
+body.dark-mode .pagination .page-link {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .pagination .page-link:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  transform: translateY(-2px);
+}
+
+body.dark-mode .pagination .page-item.active .page-link {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .pagination .page-item.disabled .page-link {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-muted) !important;
+  opacity: 0.5;
+}
+
+/* ========================================
+   TOOLTIPS Y POPOVERS
+   ======================================== */
+
+body.dark-mode .tooltip-inner {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-md);
+}
+
+body.dark-mode .popover {
+  background: linear-gradient(145deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+body.dark-mode .popover-header {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  font-weight: 600;
+}
+
+body.dark-mode .popover-body {
+  color: var(--text-secondary) !important;
+}
+
+/* ========================================
+   INPUTS Y COMPONENTES ESPECIALES
+   ======================================== */
+
+body.dark-mode input[type="date"],
+body.dark-mode input[type="time"],
+body.dark-mode input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+body.dark-mode textarea {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode select option {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   TRANSICIONES SUAVES
+   ======================================== */
+
+body.dark-mode,
+body.dark-mode * {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+body.dark-mode .btn,
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode .nav-link {
+  transition: all 0.2s ease !important;
+}
+
+/* ========================================
+   EFECTOS ESPECIALES
+   ======================================== */
+
+/* Glow en elementos interactivos */
+body.dark-mode .btn-primary:hover,
+body.dark-mode .badge.bg-primary {
+  text-shadow: 0 0 10px rgba(77, 177, 230, 0.5);
+}
+
+/* Sombreado sutil en cards */
+body.dark-mode .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(77, 177, 230, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.dark-mode .card:hover::before {
+  opacity: 1;
+}
+
+/* ========================================
+   CLASES UTILITARIAS PERSONALIZADAS
+   ======================================== */
+
+body.dark-mode .bg-gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .bg-gradient-dark {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Aplicar estilo de bienvenida a títulos de pestañas y labels dentro de navs */
+body.dark-mode .nav .nav-link span,
+body.dark-mode .nav-pills .nav-link span,
+body.dark-mode .nav-link span {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+body.dark-mode .border-gradient {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--bg-surface), var(--bg-surface)),
+                    linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ========================================
+   HOME PAGE - STAT CARDS Y BOTONES
+   ======================================== */
+
+body.dark-mode .stat-card {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .stat-card:hover {
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.dark-mode .stat-value {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .stat-title {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .quick-action-btn {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .quick-action-btn:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.dark-mode .quick-action-label {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .quick-action-description {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .avatar-circle {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-mode .paciente-item,
+body.dark-mode .plan-item {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.dark-mode .paciente-item:hover,
+body.dark-mode .plan-item:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ========================================
+   PERFIL - TEXTOS Y DATOS
+   ======================================== */
+
+body.dark-mode .profile-info-item,
+body.dark-mode .profile-data {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .profile-label {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .profile-value {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+/* ========================================
+   EJERCICIOS - CARDS Y LISTAS
+   ======================================== */
+
+body.dark-mode .ejercicio-card,
+body.dark-mode .ejercicio-item {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .ejercicio-card:hover,
+body.dark-mode .ejercicio-item:hover {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.dark-mode .ejercicio-title,
+body.dark-mode .ejercicio-name {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .ejercicio-description,
+body.dark-mode .ejercicio-details {
+  color: var(--text-secondary) !important;
+}
+
+/* ========================================
+   PLANIFICACIÓN - SECCIONES Y CARDS
+   ======================================== */
+
+body.dark-mode .plan-section,
+body.dark-mode .plan-card,
+body.dark-mode .plan-item-card {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .plan-section:hover,
+body.dark-mode .plan-card:hover {
+  border-color: var(--color-primary) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.dark-mode .plan-favorito-section,
+body.dark-mode .favoritos-section {
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .plan-ejercicio-item {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ========================================
+   PACIENTES - TABLA Y CARDS
+   ======================================== */
+
+body.dark-mode .paciente-card {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .paciente-card:hover {
+  border-color: var(--color-primary) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.dark-mode .paciente-header {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .datos-basicos-item {
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ========================================
+   MODALES - BACKDROP FIX
+   ======================================== */
+
+/* Asegurar que el backdrop no bloquee después de cerrar */
+body.dark-mode .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .modal-backdrop.show {
+  opacity: 0.7;
+}
+
+/* Arreglar z-index de modales */
+body.dark-mode .modal {
+  z-index: 1055 !important;
+}
+
+/* CRÍTICO: Asegurar que modales cerrados estén completamente ocultos */
+body.dark-mode .modal:not(.show) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.dark-mode .modal-backdrop {
+  z-index: 1050 !important;
+}
+
+/* Asegurar que backdrop sin .show también esté oculto */
+body.dark-mode .modal-backdrop:not(.show) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* ========================================
+   FAVORITE BUTTON - DARK MODE FIX
+   ======================================== */
+
+body.dark-mode .favorite-button {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-mode .favorite-button:hover {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.dark-mode .favorite-button input:checked + svg {
+  fill: #f59e0b !important;
+  stroke: #f59e0b !important;
+}
+
+body.dark-mode .favorite-button svg {
+  stroke: var(--text-secondary) !important;
+}
+
+/* ========================================
+   PLANIFICACIÓN - CONFIGURAR EJERCICIO
+   ======================================== */
+
+body.dark-mode .configurar-ejercicio-panel {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 10px 40px rgba(77, 177, 230, 0.5) !important;
+}
+
+body.dark-mode .configurar-ejercicio-panel-body {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .configurar-ejercicio-panel .form-label {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .configurar-ejercicio-panel .configurar-ejercicio-meta,
+body.dark-mode .configurar-ejercicio-panel .form-text {
+  color: var(--text-secondary) !important;
+}
+
+body.dark-mode .configurar-ejercicio-panel .form-control,
+body.dark-mode .configurar-ejercicio-panel .form-select {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .configurar-ejercicio-panel .form-control::placeholder {
+  color: var(--text-muted) !important;
+}
+
+body.dark-mode .ejercicio-selector-card {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--border-color) !important;
+  transition: all 0.2s ease;
+}
+
+body.dark-mode .ejercicio-selector-card:hover {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 2px 8px rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .ejercicio-selector-card .fw-medium {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .ejercicio-selector-card .text-muted {
+  color: var(--text-secondary) !important;
+}
+
+/* Contenedor de ejercicios disponibles */
+body.dark-mode .ejercicios-disponibles-container {
+  background: linear-gradient(145deg, var(--bg-elevated) 0%, #1A2533 100%) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ========================================
+   PACIENTES - BÚSQUEDA Y CARDS
+   ======================================== */
+
+body.dark-mode .pacientes-search-card {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+}
+
+body.dark-mode .pacientes-search-body {
+  background: transparent !important;
+}
+
+body.dark-mode .form-label {
+  color: var(--text-secondary) !important;
+}
+
+/* Mantener colores de estado para pacientes */
+body.dark-mode .paciente-card.is-activo {
+  background: linear-gradient(145deg, var(--bg-surface) 0%, #161E28 100%) !important;
+}
+
+body.dark-mode .paciente-card .card-title {
+  color: var(--text-primary) !important;
+}
+
+body.dark-mode .paciente-card .card-text,
+body.dark-mode .paciente-card .text-muted {
+  color: var(--text-secondary) !important;
+}
+
+
+

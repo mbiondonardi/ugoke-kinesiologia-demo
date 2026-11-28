@@ -1,0 +1,32 @@
+### Crear una planificación de rehabilitación
+POST http://localhost:3000/api/planificaciones
+Content-Type: application/json
+
+{
+  "pacienteId": 1,
+  "profesionalId": 1,
+  "nombre": "Rehab Rodilla Fase 2",
+  "descripcion": "Plan de fuerza y movilidad avanzada",
+  "ejercicios": [
+    {
+      "ejercicioId": 1,
+      "series": 3,
+      "repeticiones": 12,
+      "observaciones": "Progresar si no hay dolor"
+    },
+    {
+      "ejercicioId": 2,
+      "series": 3,
+      "repeticiones": 30,
+      "observaciones": "Mantener técnica; no compensar"
+    }
+  ]
+}
+
+### Consultar todas las planificaciones de un paciente
+GET http://localhost:3000/api/planificaciones/paciente/1
+Accept: application/json
+
+### Consultar una planificación por id
+GET http://localhost:3000/api/planificaciones/1
+Accept: application/json

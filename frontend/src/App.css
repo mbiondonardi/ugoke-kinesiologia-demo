@@ -1,0 +1,461 @@
+/* ============================================
+   ANIMACIONES DE TRANSICIÓN ENTRE PÁGINAS
+   ============================================ */
+
+/* Transición simple y suave sin parpadeo */
+.page-transition-simple {
+  animation: fadeInSmooth 0.3s ease-out;
+}
+
+@keyframes fadeInSmooth {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   ANIMACIÓN AL INICIAR SESIÓN - CÍRCULO EXPLOSIVO
+   ============================================ */
+
+/* Contenedor para el efecto de círculo explosivo */
+.login-explosion-wrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Prevenir flash blanco en modo oscuro */
+body.dark-mode .login-explosion-wrapper {
+  background-color: #0B0F14;
+}
+
+body:not(.dark-mode) .login-explosion-wrapper {
+  background-color: #f8f9fa;
+}
+
+/* Círculo que explota - Posición inicial ajustada */
+.login-explosion-circle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  animation: explodeCircle 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Color del círculo según el modo */
+body:not(.dark-mode) .login-explosion-circle {
+  background: linear-gradient(135deg, #14C6E8 0%, #4DB1E6 100%);
+}
+
+body.dark-mode .login-explosion-circle {
+  background: linear-gradient(135deg, #14C6E8 0%, #2A9FCC 100%);
+}
+
+@keyframes explodeCircle {
+  0% {
+    width: 80px;
+    height: 80px;
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    width: 300vmax;
+    height: 300vmax;
+    opacity: 0;
+  }
+}
+
+/* Contenido del dashboard con fade in */
+.dashboard-container {
+  animation: fadeInDashboard 0.5s ease-out 0.2s both;
+}
+
+@keyframes fadeInDashboard {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   ESTILOS GLOBALES PARA MODO OSCURO
+   ============================================ */
+
+/* Cards y contenedores en modo oscuro */
+body.dark-mode .card {
+  background-color: #15222E !important;
+  border-color: #244152 !important;
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .card-header {
+  background-color: #1C2633 !important;
+  border-color: #244152 !important;
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .card-body {
+  color: #E6F0F5 !important;
+}
+
+/* Textos en modo oscuro */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode div {
+  color: #E6F0F5;
+}
+
+body.dark-mode .text-muted {
+  color: #B9C7D1 !important;
+}
+
+body.dark-mode .text-secondary {
+  color: #B9C7D1 !important;
+}
+
+/* Botones en modo oscuro */
+body.dark-mode .btn-primary {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  border-color: #4DB1E6 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .btn-secondary {
+  background-color: #244152 !important;
+  border-color: #244152 !important;
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .btn-outline-primary {
+  color: #4DB1E6 !important;
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .btn-outline-primary:hover {
+  background-color: #4DB1E6 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .btn-light {
+  background-color: #1C2633 !important;
+  border-color: #244152 !important;
+  color: #E6F0F5 !important;
+}
+
+/* Badges en modo oscuro */
+body.dark-mode .badge {
+  color: #ffffff !important;
+}
+
+/* Tablas en modo oscuro */
+body.dark-mode .table {
+  color: #E6F0F5 !important;
+  border-color: #244152 !important;
+}
+
+body.dark-mode .table th,
+body.dark-mode .table td {
+  border-color: #244152 !important;
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(77, 177, 230, 0.05) !important;
+}
+
+/* Modales en modo oscuro */
+body.dark-mode .modal-content {
+  background-color: #15222E !important;
+  border-color: #244152 !important;
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .modal-header {
+  border-color: #244152 !important;
+}
+
+body.dark-mode .modal-footer {
+  border-color: #244152 !important;
+}
+
+body.dark-mode .close,
+body.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Alerts en modo oscuro */
+body.dark-mode .alert {
+  color: #E6F0F5 !important;
+  border-color: #244152 !important;
+}
+
+body.dark-mode .alert-info {
+  background-color: rgba(77, 177, 230, 0.2) !important;
+  color: #5FD3E9 !important;
+}
+
+body.dark-mode .alert-warning {
+  background-color: rgba(255, 193, 7, 0.2) !important;
+  color: #ffc107 !important;
+}
+
+body.dark-mode .alert-danger {
+  background-color: rgba(220, 53, 69, 0.2) !important;
+  color: #f8b4b4 !important;
+}
+
+body.dark-mode .alert-success {
+  background-color: rgba(25, 135, 84, 0.2) !important;
+  color: #75e8a8 !important;
+}
+
+/* Listas en modo oscuro */
+body.dark-mode .list-group-item {
+  background-color: #15222E !important;
+  border-color: #244152 !important;
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .list-group-item:hover {
+  background-color: #1C2633 !important;
+}
+
+/* ============================================
+   RESPONSIVE GLOBAL ADJUSTMENTS
+   ============================================ */
+
+/* Tablets y dispositivos medianos */
+@media (max-width: 992px) {
+  body.dark-mode .card,
+  .card {
+    border-radius: 14px !important;
+  }
+  
+  body.dark-mode .modal-content,
+  .modal-content {
+    border-radius: 16px !important;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+  body.dark-mode .card,
+  .card {
+    border-radius: 12px !important;
+    margin-bottom: 1rem;
+  }
+  
+  body.dark-mode .card-header,
+  .card-header {
+    padding: 0.85rem 1rem !important;
+    font-size: 1rem;
+  }
+  
+  body.dark-mode .card-body,
+  .card-body {
+    padding: 1rem !important;
+  }
+  
+  body.dark-mode h1, h1 { font-size: 1.75rem !important; }
+  body.dark-mode h2, h2 { font-size: 1.5rem !important; }
+  body.dark-mode h3, h3 { font-size: 1.3rem !important; }
+  body.dark-mode h4, h4 { font-size: 1.15rem !important; }
+  body.dark-mode h5, h5 { font-size: 1rem !important; }
+  body.dark-mode h6, h6 { font-size: 0.9rem !important; }
+  
+  .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  .btn-sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .btn-lg {
+    padding: 0.7rem 1.25rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* Móviles medianos */
+@media (max-width: 576px) {
+  body.dark-mode .card,
+  .card {
+    border-radius: 10px !important;
+    margin-bottom: 0.85rem;
+  }
+  
+  body.dark-mode .card-header,
+  .card-header {
+    padding: 0.75rem 0.9rem !important;
+    font-size: 0.95rem;
+  }
+  
+  body.dark-mode .card-body,
+  .card-body {
+    padding: 0.9rem !important;
+  }
+  
+  body.dark-mode h1, h1 { font-size: 1.6rem !important; }
+  body.dark-mode h2, h2 { font-size: 1.35rem !important; }
+  body.dark-mode h3, h3 { font-size: 1.2rem !important; }
+  body.dark-mode h4, h4 { font-size: 1.05rem !important; }
+  body.dark-mode h5, h5 { font-size: 0.95rem !important; }
+  body.dark-mode h6, h6 { font-size: 0.85rem !important; }
+  
+  .btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+  
+  .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+  
+  .btn-lg {
+    padding: 0.65rem 1.15rem;
+    font-size: 1rem;
+  }
+  
+  body.dark-mode .modal-content,
+  .modal-content {
+    border-radius: 14px !important;
+  }
+  
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.6rem;
+  }
+  
+  .alert {
+    padding: 0.85rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  body.dark-mode .card,
+  .card {
+    border-radius: 9px !important;
+  }
+  
+  body.dark-mode .card-header,
+  .card-header {
+    padding: 0.7rem 0.85rem !important;
+    font-size: 0.9rem;
+  }
+  
+  body.dark-mode .card-body,
+  .card-body {
+    padding: 0.85rem !important;
+  }
+  
+  body.dark-mode h1, h1 { font-size: 1.5rem !important; }
+  body.dark-mode h2, h2 { font-size: 1.25rem !important; }
+  body.dark-mode h3, h3 { font-size: 1.1rem !important; }
+  body.dark-mode h4, h4 { font-size: 1rem !important; }
+  body.dark-mode h5, h5 { font-size: 0.9rem !important; }
+  body.dark-mode h6, h6 { font-size: 0.8rem !important; }
+  
+  .btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+  }
+  
+  .btn-sm {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+  }
+  
+  .btn-lg {
+    padding: 0.6rem 1.05rem;
+    font-size: 0.95rem;
+  }
+  
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.55rem;
+  }
+  
+  .alert {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  body.dark-mode .table,
+  .table {
+    font-size: 0.85rem;
+  }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 400px) {
+  body.dark-mode .card-header,
+  .card-header {
+    padding: 0.65rem 0.8rem !important;
+    font-size: 0.85rem;
+  }
+  
+  body.dark-mode .card-body,
+  .card-body {
+    padding: 0.8rem !important;
+  }
+  
+  body.dark-mode h1, h1 { font-size: 1.4rem !important; }
+  body.dark-mode h2, h2 { font-size: 1.15rem !important; }
+  body.dark-mode h3, h3 { font-size: 1.05rem !important; }
+  
+  .btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Touch optimizations para todos los botones y controles */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  button,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+  
+  .form-check-input {
+    min-width: 20px;
+    min-height: 20px;
+  }
+}
+

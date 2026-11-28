@@ -1,0 +1,82 @@
+### Obtener todos los ejercicios
+GET http://localhost:3000/api/ejercicios
+Accept: application/json
+
+### Obtener ejercicio por ID
+GET http://localhost:3000/api/ejercicios/1
+Accept: application/json
+
+### Crear un ejercicio nuevo
+POST http://localhost:3000/api/ejercicios
+Content-Type: application/json
+
+{
+  "nombre": "Sentadillas",
+  "zonaId": 1,
+  "descripcion": "Ejercicio básico para fortalecer el tren inferior.",
+  "videoUrl": "https://youtube.com/sentadillas",
+  "imagenUrl": "https://example.com/sentadillas.png",
+  "observaciones": "Mantener la espalda recta.",
+  "tipoEjercicioId": 1
+}
+
+### Actualizar un ejercicio existente
+PUT http://localhost:3000/api/ejercicios/7
+Content-Type: application/json
+
+{
+  "nombre": "s",
+  "zonaId": 2,
+  "descripcion": "Ejercicio básico para fortalecer el tren inferior.",
+  "videoUrl": "https://youtube.com/sentadillas",
+  "imagenUrl": "https://example.com/sentadillas.png",
+  "observaciones": "Mantener la espalda recta.",
+  "tipoEjercicioId": 1
+}
+
+### Eliminar un ejercicio
+<<<<<<< HEAD
+DELETE http://localhost:3000/api/ejercicios/4
+=======
+<<<<<<< HEAD
+DELETE http://localhost:3000/api/ejercicios/4
+=======
+DELETE http://localhost:3000/api/ejercicios/1
+>>>>>>> bb929c77103d4ad794582edd99f12a9dd8a240b0
+>>>>>>> db82da1953248416f3ddbec2d1e27974f638533e
+Accept: application/json
+
+### Ruta inexistente (debería devolver 404)
+GET http://localhost:3000/api/no-existe
+Accept: application/json
+
+### Obtener todos los pacientes
+GET http://localhost:3000/api/pacientes
+Accept: application/json
+
+### Obtener paciente por ID
+GET http://localhost:3000/api/pacientes/1
+Accept: application/json
+
+### Crear paciente por ID
+POST http://localhost:3000/api/pacientes
+Content-Type: application/json
+
+{
+  "fechaNacimiento": "1999-12-31",
+  "ocupacion": "Estudiante",
+  "antecedentesEnfermedades": "Asma leve en infancia",
+  "historialClinico": "Sin cirugías. Última consulta 2024-10",
+  "estadoPacienteId": 1,
+
+  "usuario": {
+    "dni": "123",
+    "nombre": "123",
+    "apellido": "1234",
+    "email": "3@example.com",
+    "telefono": "+54 9 351 555-0000"
+  }
+}
+### Eliminar un paciente
+DELETE http://localhost:3000/api/pacientes/8
+Accept: application/json

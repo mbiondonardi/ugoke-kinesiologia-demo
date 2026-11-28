@@ -1,0 +1,836 @@
+/* ============================
+   MIS PLANES PAGE STYLES
+   ============================ */
+
+.mis-planes-page {
+  animation: fadeIn 0.4s ease-in;
+  padding-bottom: 2rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================
+   PLAN CARDS
+   ============================ */
+
+.plan-card {
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 119, 182, 0.2) !important;
+}
+
+.plan-activo .card-header {
+  background: linear-gradient(135deg, #0077B6 0%, #00B3D8 100%) !important;
+  border-bottom: 3px solid #00B3D8;
+  padding: 1.25rem 1.5rem;
+}
+
+.plan-inactivo {
+  opacity: 0.9;
+}
+
+.plan-inactivo .card-header {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+  border-bottom: 3px solid #5a6268;
+  padding: 1.25rem 1.5rem;
+}
+
+.plan-card .card-header h5 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.plan-card .card-body {
+  padding: 1.5rem;
+  background: linear-gradient(to bottom, #ffffff 0%, #F8F9FA 100%);
+}
+
+/* ============================
+   EJERCICIOS LIST
+   ============================ */
+
+.ejercicios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ejercicio-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #F8F9FA 100%);
+  border-radius: 16px;
+  border: 2px solid #e9ecef;
+  border-left: 5px solid #0077B6;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.ejercicio-item:hover {
+  background: linear-gradient(135deg, #F8F9FA 0%, #ffffff 100%);
+  transform: translateX(8px) scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.15);
+  border-left-width: 6px;
+  border-color: #00B3D8;
+}
+
+.ejercicio-imagen {
+  flex-shrink: 0;
+}
+
+.ejercicio-imagen img {
+  transition: transform 0.3s ease;
+  border: 2px solid #e9ecef;
+}
+
+.ejercicio-item:hover .ejercicio-imagen img {
+  transform: scale(1.08);
+  border-color: #0077B6;
+}
+
+.ejercicio-numero {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0077B6 0%, #00B3D8 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 3px 10px rgba(0, 119, 182, 0.35);
+  transition: all 0.3s ease;
+}
+
+.ejercicio-item:hover .ejercicio-numero {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 4px 14px rgba(0, 179, 216, 0.45);
+}
+
+.ejercicio-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ejercicio-nombre {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333333;
+  letter-spacing: -0.01em;
+}
+
+.ejercicio-descripcion {
+  color: #6c757d;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.ejercicio-detalles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.detalle-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  background: linear-gradient(135deg, #ffffff 0%, #F8F9FA 100%);
+  border: 1.5px solid #dee2e6;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #495057;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.ejercicio-item:hover .detalle-badge {
+  background: linear-gradient(135deg, #90E0EF 0%, #ffffff 100%);
+  border-color: #0077B6;
+  color: #0077B6;
+}
+
+.ejercicio-zona {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-style: italic;
+  padding: 0.25rem 0.75rem;
+  background: rgba(0, 119, 182, 0.08);
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* ============================
+   ACCORDION CUSTOMIZATION
+   ============================ */
+
+.accordion-button {
+  background: linear-gradient(135deg, #F8F9FA 0%, #ffffff 100%) !important;
+  color: #495057 !important;
+  font-weight: 700;
+  border-radius: 12px !important;
+  padding: 1rem 1.25rem;
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.accordion-button:hover {
+  background: linear-gradient(135deg, #90E0EF 0%, #F8F9FA 100%) !important;
+  color: #0077B6 !important;
+  border-color: #0077B6;
+}
+
+.accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, #0077B6 0%, #00B3D8 100%) !important;
+  color: #ffffff !important;
+  border-color: #00B3D8;
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25);
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 119, 182, 0.25);
+  border-color: #0077B6;
+}
+
+.accordion-item {
+  border: none !important;
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.accordion-body {
+  padding: 1.5rem;
+  background: linear-gradient(to bottom, #ffffff 0%, #F8F9FA 100%);
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+
+/* Tablets grandes */
+@media (max-width: 992px) {
+  .plan-card .card-header {
+    padding: 1.15rem 1.35rem;
+  }
+  
+  .plan-card .card-header h5 {
+    font-size: 1.2rem;
+  }
+  
+  .plan-card .card-body {
+    padding: 1.35rem;
+  }
+  
+  .ejercicio-item {
+    padding: 1.15rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .plan-card {
+    border-radius: 14px;
+  }
+  
+  .plan-card .card-header {
+    padding: 1.1rem 1.25rem;
+  }
+  
+  .plan-card .card-header h5 {
+    font-size: 1.15rem;
+  }
+  
+  .plan-card .card-body {
+    padding: 1.25rem;
+  }
+  
+  .ejercicio-item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 1rem;
+    gap: 0.85rem;
+  }
+
+  .ejercicio-numero {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 0.95rem;
+  }
+
+  .ejercicio-imagen {
+    order: 1;
+  }
+  
+  .ejercicio-imagen img {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .ejercicio-info {
+    order: 2;
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .ejercicio-detalles {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .detalle-badge {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+  }
+  
+  .plan-completado-card {
+    border-radius: 14px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 576px) {
+  .mis-planes-page {
+    padding-bottom: 1.5rem;
+  }
+  
+  .plan-card {
+    border-radius: 12px;
+  }
+  
+  .plan-card .card-header {
+    padding: 1rem 1.15rem;
+  }
+  
+  .plan-card .card-header h5 {
+    font-size: 1.05rem;
+  }
+  
+  .plan-card .card-body {
+    padding: 1.15rem;
+  }
+  
+  .ejercicio-item {
+    padding: 0.95rem;
+    gap: 0.75rem;
+    border-radius: 12px;
+    flex-direction: column;
+  }
+  
+  .ejercicio-numero {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    font-size: 1rem;
+  }
+  
+  .ejercicio-imagen {
+    order: 0;
+    align-self: center;
+  }
+  
+  .ejercicio-imagen img {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .ejercicio-info {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .ejercicio-nombre {
+    font-size: 1rem !important;
+  }
+  
+  .ejercicio-descripcion {
+    font-size: 0.85rem !important;
+  }
+  
+  .ejercicio-zona {
+    font-size: 0.8rem !important;
+    padding: 0.3rem 0.7rem !important;
+    display: inline-block;
+    margin-top: 0.35rem;
+  }
+  
+  .ejercicio-detalles {
+    order: 2;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 0.65rem;
+  }
+
+  .detalle-badge {
+    font-size: 0.8rem !important;
+    padding: 0.35rem 0.75rem !important;
+    white-space: nowrap;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  
+  .detalle-badge i {
+    font-size: 0.9rem;
+  }
+  
+  .plan-completado-card {
+    border-radius: 12px;
+  }
+  
+  .plan-completado-header h6 {
+    font-size: 0.95rem !important;
+  }
+  
+  .plan-completado-card .ejercicio-numero {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles medianos */
+@media (max-width: 480px) {
+  .plan-card {
+    border-radius: 10px;
+  }
+  
+  .plan-card .card-header {
+    padding: 0.9rem 1rem;
+  }
+  
+  .plan-card .card-header h5 {
+    font-size: 1rem;
+  }
+  
+  .plan-card .card-body {
+    padding: 1rem;
+  }
+  
+  .ejercicio-item {
+    padding: 0.9rem;
+    gap: 0.65rem;
+    border-radius: 10px;
+  }
+  
+  .ejercicio-numero {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 0.95rem;
+  }
+  
+  .ejercicio-imagen img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .ejercicio-nombre {
+    font-size: 0.95rem !important;
+  }
+  
+  .ejercicio-descripcion {
+    font-size: 0.8rem !important;
+  }
+  
+  .ejercicio-zona {
+    font-size: 0.75rem !important;
+    padding: 0.25rem 0.65rem !important;
+  }
+  
+  .detalle-badge {
+    font-size: 0.75rem !important;
+    padding: 0.3rem 0.7rem !important;
+  }
+  
+  .detalle-badge i {
+    font-size: 0.85rem;
+  }
+  
+  .plan-completado-card {
+    border-radius: 10px;
+  }
+  
+  .plan-completado-header h6 {
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 400px) {
+  .plan-card .card-header {
+    padding: 0.85rem 0.95rem;
+  }
+  
+  .plan-card .card-header h5 {
+    font-size: 0.95rem;
+  }
+  
+  .plan-card .card-body {
+    padding: 0.95rem;
+  }
+  
+  .ejercicio-item {
+    padding: 0.85rem;
+    gap: 0.6rem;
+  }
+  
+  .ejercicio-numero {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 0.9rem;
+  }
+  
+  .ejercicio-imagen img {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .ejercicio-nombre {
+    font-size: 0.9rem !important;
+  }
+  
+  .ejercicio-descripcion {
+    font-size: 0.75rem !important;
+  }
+  
+  .ejercicio-zona {
+    font-size: 0.7rem !important;
+    padding: 0.25rem 0.6rem !important;
+  }
+  
+  .detalle-badge {
+    font-size: 0.7rem !important;
+    padding: 0.25rem 0.65rem !important;
+  }
+}
+
+/* Touch optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .ejercicio-item {
+    padding: 1.15rem;
+  }
+  
+  .detalle-badge {
+    min-height: 32px;
+    padding: 0.4rem 0.8rem !important;
+  }
+  
+  .plan-completado-header {
+    min-height: 48px;
+    padding: 0.5rem;
+  }
+}
+
+/* ============================
+   DÍAS GRUPOS
+   ============================ */
+
+.dia-grupo {
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #F8F9FA 0%, #ffffff 100%);
+  border-radius: 16px;
+  border: 2px solid #e9ecef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.dia-grupo:hover {
+  border-color: #0077B6;
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.12);
+}
+
+.dia-grupo:last-child {
+  margin-bottom: 0 !important;
+}
+
+.dia-titulo {
+  color: #333333;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid #0077B6;
+}
+
+.ejercicios-del-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ejercicios-del-dia .ejercicio-item {
+  border-left-color: #00B3D8;
+}
+
+.ejercicios-del-dia .ejercicio-numero {
+  background: linear-gradient(135deg, #00B3D8 0%, #0077B6 100%);
+  box-shadow: 0 3px 10px rgba(0, 179, 216, 0.35);
+}
+
+/* ============================
+   PLANES COMPLETADOS
+   ============================ */
+
+.planes-completados-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Removido maxHeight para que muestre todo el contenido */
+}
+
+.planes-completados-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.planes-completados-container::-webkit-scrollbar-track {
+  background: #F8F9FA;
+  border-radius: 10px;
+}
+
+.planes-completados-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0077B6 0%, #00B3D8 100%);
+  border-radius: 10px;
+}
+
+.planes-completados-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #00B3D8 0%, #0077B6 100%);
+}
+
+.plan-completado-card {
+  border: 2px solid #e9ecef;
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #ffffff 0%, #F8F9FA 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.plan-completado-card:hover {
+  border-color: #0077B6;
+  box-shadow: 0 4px 16px rgba(0, 119, 182, 0.15);
+  transform: translateY(-2px);
+}
+
+.plan-completado-header {
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.plan-completado-header:hover {
+  background: rgba(0, 119, 182, 0.03);
+  border-radius: 14px;
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+
+.plan-completado-header:hover h6 {
+  color: #0077B6;
+  transition: color 0.2s ease;
+}
+
+.plan-completado-detalles {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plan-completado-card .ejercicios-list {
+  gap: 0.75rem;
+}
+
+.plan-completado-card .ejercicio-item {
+  padding: 1rem;
+  border-left-color: #6c757d;
+}
+
+.plan-completado-card .ejercicio-numero {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+  box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .plan-card {
+  background: linear-gradient(145deg, #15222E 0%, #1C2633 100%) !important;
+  border: 2px solid rgba(77, 177, 230, 0.25) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .plan-card:hover {
+  border-color: rgba(77, 177, 230, 0.4) !important;
+  box-shadow: 0 8px 24px rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .plan-card .card-header {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  border-bottom: 3px solid #14C6E8 !important;
+}
+
+body.dark-mode .plan-inactivo .card-header {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+  border-bottom: 3px solid #5a6268 !important;
+}
+
+body.dark-mode .plan-card .card-body {
+  background: linear-gradient(to bottom, #15222E 0%, #0E1216 100%) !important;
+}
+
+body.dark-mode .ejercicio-item {
+  background: linear-gradient(135deg, #1C2633 0%, #15222E 100%) !important;
+  border: 2px solid rgba(77, 177, 230, 0.2) !important;
+  border-left: 5px solid #4DB1E6 !important;
+}
+
+body.dark-mode .ejercicio-item:hover {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: rgba(77, 177, 230, 0.35) !important;
+  box-shadow: 0 4px 12px rgba(77, 177, 230, 0.25) !important;
+}
+
+body.dark-mode .ejercicio-numero {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  box-shadow: 0 3px 10px rgba(77, 177, 230, 0.4) !important;
+}
+
+body.dark-mode .ejercicio-nombre {
+  color: #E6F0F5 !important;
+}
+
+body.dark-mode .ejercicio-descripcion {
+  color: #B9C7D1 !important;
+}
+
+body.dark-mode .detalle-badge {
+  background: linear-gradient(135deg, #1C2633 0%, #15222E 100%) !important;
+  border-color: rgba(77, 177, 230, 0.3) !important;
+  color: #B9C7D1 !important;
+}
+
+body.dark-mode .ejercicio-item:hover .detalle-badge {
+  background: linear-gradient(135deg, #244152 0%, #1C2633 100%) !important;
+  border-color: #4DB1E6 !important;
+  color: #5FD3E9 !important;
+}
+
+body.dark-mode .ejercicio-zona {
+  color: #B9C7D1 !important;
+  background: rgba(77, 177, 230, 0.15) !important;
+}
+
+body.dark-mode .plan-completado-card {
+  background: linear-gradient(135deg, #15222E 0%, #1C2633 100%) !important;
+  border-color: rgba(77, 177, 230, 0.2) !important;
+}
+
+body.dark-mode .plan-completado-card:hover {
+  border-color: rgba(77, 177, 230, 0.35) !important;
+  box-shadow: 0 4px 16px rgba(77, 177, 230, 0.25) !important;
+}
+
+body.dark-mode .plan-completado-header:hover {
+  background: rgba(77, 177, 230, 0.08) !important;
+}
+
+body.dark-mode .plan-completado-header:hover h6 {
+  color: #5FD3E9 !important;
+}
+
+body.dark-mode .plan-completado-card .ejercicio-item {
+  border-left-color: #6c757d !important;
+}
+
+body.dark-mode .accordion-button {
+  background: linear-gradient(135deg, #1C2633 0%, #15222E 100%) !important;
+  color: #E6F0F5 !important;
+  border-color: rgba(77, 177, 230, 0.2) !important;
+}
+
+body.dark-mode .accordion-button:hover {
+  background: linear-gradient(135deg, #244152 0%, #1C2633 100%) !important;
+  color: #5FD3E9 !important;
+  border-color: rgba(77, 177, 230, 0.35) !important;
+}
+
+body.dark-mode .accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+  color: #ffffff !important;
+  border-color: #14C6E8 !important;
+}
+
+body.dark-mode .accordion-body {
+  background: linear-gradient(to bottom, #15222E 0%, #0E1216 100%) !important;
+}
+
+body.dark-mode .dia-grupo {
+  background: linear-gradient(135deg, #1C2633 0%, #15222E 100%) !important;
+  border-color: rgba(77, 177, 230, 0.2) !important;
+}
+
+body.dark-mode .dia-grupo:hover {
+  border-color: rgba(77, 177, 230, 0.4) !important;
+}
+
+body.dark-mode .dia-titulo {
+  color: #E6F0F5 !important;
+  border-bottom-color: #4DB1E6 !important;
+}
+
+body.dark-mode .empty-state {
+  background: linear-gradient(145deg, #15222E 0%, #1C2633 100%) !important;
+  border: 2px dashed rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .empty-state p {
+  color: #B9C7D1 !important;
+}

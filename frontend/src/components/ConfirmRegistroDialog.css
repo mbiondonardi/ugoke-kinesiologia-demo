@@ -1,0 +1,242 @@
+/* Overlay de fondo */
+.confirm-registro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10050;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Card principal */
+.confirm-registro-card {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 32px 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease-out;
+  border: 3px solid #3498db;
+  position: relative;
+  z-index: 10051;
+}
+
+/* Logo */
+.confirm-registro-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  padding: 20px;
+  border-radius: 16px 16px 0 0;
+  margin: -40px -32px 24px -32px;
+}
+
+.confirm-registro-logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Hace el logo blanco */
+}
+
+/* Contenido principal */
+.confirm-registro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+/* Icono de confirmación */
+.confirm-registro-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #E0F2FE;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #17A2B8;
+}
+
+.confirm-registro-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* Mensaje */
+.confirm-registro-message {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Contenedor de botones */
+.confirm-registro-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Estilos de botones */
+.confirm-registro-btn {
+  flex: 1;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.confirm-registro-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-registro-btn:active {
+  transform: translateY(0);
+}
+
+/* Botón cancelar */
+.confirm-registro-btn-cancel {
+  background-color: white;
+  color: #3498db;
+  border: 2px solid #3498db;
+}
+
+.confirm-registro-btn-cancel:hover {
+  background-color: #f8f9fa;
+}
+
+/* Botón confirmar */
+.confirm-registro-btn-confirm {
+  background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+.confirm-registro-btn-confirm:hover {
+  background: linear-gradient(135deg, #138496 0%, #117a8b 100%);
+  box-shadow: 0 6px 16px rgba(23, 162, 184, 0.4);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .confirm-registro-card {
+    padding: 32px 24px 24px;
+    width: 95%;
+  }
+
+  .confirm-registro-logo {
+    padding: 16px;
+    margin: -32px -24px 20px -24px;
+  }
+
+  .confirm-registro-logo img {
+    height: 48px;
+  }
+
+  .confirm-registro-message {
+    font-size: 20px;
+  }
+
+  .confirm-registro-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .confirm-registro-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .confirm-registro-buttons {
+    flex-direction: column;
+  }
+
+  .confirm-registro-btn {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   DARK MODE STYLES
+   ============================================ */
+
+body.dark-mode .confirm-registro-card {
+  background: linear-gradient(145deg, #141B24 0%, #1C2633 100%) !important;
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .confirm-registro-logo {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+}
+
+body.dark-mode .confirm-registro-icon {
+  background-color: rgba(77, 177, 230, 0.2) !important;
+  color: #4DB1E6 !important;
+}
+
+body.dark-mode .confirm-registro-message {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .confirm-registro-btn-cancel {
+  background: linear-gradient(135deg, #1C2633 0%, #141B24 100%) !important;
+  color: #4DB1E6 !important;
+  border-color: rgba(77, 177, 230, 0.3) !important;
+}
+
+body.dark-mode .confirm-registro-btn-cancel:hover {
+  background: linear-gradient(135deg, #1F2D3D 0%, #18212E 100%) !important;
+  border-color: #4DB1E6 !important;
+}
+
+body.dark-mode .confirm-registro-btn-confirm {
+  background: linear-gradient(135deg, #4DB1E6 0%, #14C6E8 100%) !important;
+}
+
+body.dark-mode .confirm-registro-btn-confirm:hover {
+  background: linear-gradient(135deg, #3DA5D9 0%, #00B3D8 100%) !important;
+}

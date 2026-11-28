@@ -1,0 +1,19 @@
+{
+  "name": "ugoke-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Versión demostrativa pública y ejecutable localmente de Ugoke Kinesiología + Plan de Capacitación Web",
+  "scripts": {
+    "install:all": "npm install --prefix api && npm install --prefix frontend && npm install --prefix capacitacion",
+    "build:frontend": "npm run build --prefix frontend -- --outDir ../api/public --emptyOutDir",
+    "build:capacitacion": "npm run build --prefix capacitacion -- --outDir ../api/public/capacitacion --emptyOutDir",
+    "build": "npm run build:frontend && npm run build:capacitacion",
+    "seed": "npm run seed --prefix api",
+    "seed:reset": "npm run seed:reset --prefix api",
+    "setup": "npm run install:all && npm run build && npm run seed:reset",
+    "start": "npm start --prefix api",
+    "dev:api": "npm run dev --prefix api",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:capacitacion": "npm run dev --prefix capacitacion"
+  }
+}

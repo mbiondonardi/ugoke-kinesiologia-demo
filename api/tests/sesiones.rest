@@ -1,0 +1,92 @@
+### Crear una sesión
+POST http://localhost:3000/api/sesiones
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "pacienteId": 1,
+  "motivoConsulta": "Dolor en la espalda baja",
+  "evaluacionPosturalObs": "Paciente presenta leve escoliosis",
+  "evaluacionPostural": {
+    "ascendente": true,
+    "descendente": false,
+    "checkbox3": false,
+    "checkbox4": false,
+    "checkbox5": false,
+    "checkbox6": false,
+    "checkbox7": false,
+    "checkbox8": false
+  },
+  "evaluacionFuncionalDolorObs": "Dolor moderado al movimiento",
+  "evaluacionFuncionalDolor": {
+    "muscular": true,
+    "estructural": false,
+    "sistNervioso": false
+  },
+  "testMovilidadObs": "Movilidad reducida en flexión",
+  "testMovilidad": {
+    "activo": true,
+    "pasivo": false,
+    "resistivo": true
+  },
+  "trabajoFuerzaObs": "Fuerza normal en miembros superiores",
+  "trabajoFuerza": {
+    "moderada": true,
+    "baja": false,
+    "alta": false
+  },
+  "tratamientosRealizados": "Ejercicios de estiramiento y fortalecimiento lumbar",
+  "terapiaManual": "Masaje descontracturante en zona lumbar"
+}
+
+### Obtener sesiones de un paciente
+GET http://localhost:3000/api/sesiones/paciente/1
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Obtener una sesión por ID
+GET http://localhost:3000/api/sesiones/1
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Actualizar una sesión
+PUT http://localhost:3000/api/sesiones/1
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "motivoConsulta": "Dolor en la espalda baja - ACTUALIZADO",
+  "evaluacionPosturalObs": "Mejora en la postura",
+  "evaluacionPostural": {
+    "ascendente": true,
+    "descendente": true,
+    "checkbox3": false,
+    "checkbox4": false,
+    "checkbox5": false,
+    "checkbox6": false,
+    "checkbox7": false,
+    "checkbox8": false
+  },
+  "evaluacionFuncionalDolorObs": "Dolor leve",
+  "evaluacionFuncionalDolor": {
+    "muscular": true,
+    "estructural": false,
+    "sistNervioso": false
+  },
+  "testMovilidadObs": "Mejor movilidad",
+  "testMovilidad": {
+    "activo": true,
+    "pasivo": true,
+    "resistivo": false
+  },
+  "trabajoFuerzaObs": "Mejoría en fuerza",
+  "trabajoFuerza": {
+    "moderada": false,
+    "baja": false,
+    "alta": true
+  },
+  "tratamientosRealizados": "Continuar con ejercicios",
+  "terapiaManual": "Terapia manual avanzada"
+}
+
+### Eliminar una sesión
+DELETE http://localhost:3000/api/sesiones/1
+Authorization: Bearer YOUR_TOKEN_HERE

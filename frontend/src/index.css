@@ -1,0 +1,207 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Desactivar el color-scheme automático para tener control manual */
+  color-scheme: light;
+  color: #333333;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  height: auto;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  height: auto;
+  background-color: #f8f9fa;
+  color: #333333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+  background-color: #0E1216;
+  color: #E6F0F5;
+  color-scheme: dark;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-y: auto;
+  background-color: inherit;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Eliminar media query que interfiere con nuestro control manual del tema */
+/* Ya no necesitamos esto porque manejamos el tema con JavaScript */
+
+/* ===================================
+   ESTILOS GLOBALES PARA SELECTORES
+   =================================== */
+
+/* Asegurar que los inputs tengan texto negro en modo claro y blanco en modo oscuro */
+.form-control,
+.form-select,
+input,
+textarea,
+select {
+  color: #212529 !important;
+  background-color: #ffffff !important;
+  border-color: #dee2e6 !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  color: #E6F0F5 !important;
+  background-color: #15222E !important;
+  border-color: #244152 !important;
+}
+
+body.dark-mode .form-control::placeholder,
+body.dark-mode .form-select::placeholder,
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder,
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-select::placeholder,
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #B9C7D1 !important;
+  opacity: 0.7;
+}
+
+/* Mejorar visualización del dropdown de select en todos los navegadores */
+select {
+  background-color: white !important;
+  color: #212529 !important;
+}
+
+body.dark-mode select,
+[data-theme="dark"] select {
+  background-color: #1C2633 !important;
+  color: #E8EEF2 !important;
+}
+
+/* Estilo base para todas las opciones */
+select option {
+  padding: 10px 16px !important;
+  background-color: white !important;
+  color: #2c3e50 !important;
+  line-height: 1.8 !important;
+  font-size: 0.95rem !important;
+}
+
+body.dark-mode select option,
+[data-theme="dark"] select option {
+  background-color: #1C2633 !important;
+  color: #E8EEF2 !important;
+}
+
+/* ===================================
+   CENTRADO DE ICONOS EN BOTONES
+   =================================== */
+
+/* Centrar iconos Bootstrap Icons en todos los botones */
+button i,
+.btn i,
+a.btn i,
+button svg,
+.btn svg,
+a.btn svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Asegurar que los botones también tengan flex para alinear contenido */
+.btn,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+/* Para botones con clases específicas que ya tienen display flex */
+.btn-ugoke,
+.quick-action-btn,
+.confirm-delete-btn,
+.confirm-registro-btn,
+.error-dialog-btn,
+.success-dialog-btn,
+.change-password-btn,
+.user-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Centrar iconos dentro de estos botones específicos */
+.btn-ugoke i,
+.quick-action-btn i,
+.confirm-delete-btn i,
+.confirm-registro-btn i,
+.error-dialog-btn i,
+.success-dialog-btn i,
+.change-password-btn i,
+.user-status-btn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+}
